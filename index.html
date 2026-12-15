@@ -39,90 +39,94 @@ input:focus{outline:none;border-color:var(--red)}
 .miss{font:14px/1.45 system-ui,sans-serif;color:var(--ink);border-top:1px solid var(--line);padding:9px 0}
 .miss small{display:block;color:var(--mute)}
 .hidden{display:none}
+
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:var(--red);opacity:0;animation:monte linear infinite}
+@keyframes monte{0%{transform:translateY(0) translateX(0) scale(.8);opacity:0}10%{opacity:.22}90%{opacity:.12}100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.1);opacity:0}}
+.app{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}}
 </style>
 </head>
 <body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
 <div class="app" id="app"></div>
 <script>
 /* Chaque question : s = sujet (1 = joueur 1 / Jean-Eudes, 2 = joueur 2 / Radi, 0 = sujet commun),
    a = bonne réponse, d = mauvaises réponses possibles (3 sont tirées au hasard).
    {1} et {2} sont remplacés par les prénoms saisis. */
 const Q=[
-// ---- Sur le joueur 2 (Radi) : c'est le joueur 1 qui répond ----
-{s:2,q:"Quelle est la date d’anniversaire de {2} ?",a:"18 avril",d:["19 août","18 mars","8 décembre","28 avril","1er octobre"]},
-{s:2,q:"Quel est le signe astrologique de {2} ?",a:"Bélier",d:["Poissons","Lion","Taureau","Gémeaux","Balance"]},
-{s:2,q:"Quelle est la couleur préférée de {2} ?",a:"Le rouge",d:["Le bleu","Le rose","Le violet","Le vert","Le jaune"]},
-{s:2,q:"Quel est le fruit préféré de {2} ?",a:"La pomme",d:["La banane","La mangue","La fraise","La pastèque","Le raisin"]},
-{s:2,q:"Quels fruits {2} n’aime pas du tout ?",a:"L’orange, l’ananas et la noix de coco",d:["La pomme et la banane","La mangue et la papaye","La fraise et le raisin","La pastèque et le citron"]},
-{s:2,q:"Quel parfum {2} a-t-elle cité comme son préféré ?",a:"Bozzi orange",d:["Axe","Vanille","Jasmin","Rose","Musc blanc"]},
-{s:2,q:"Quelle est la grande passion de {2} ?",a:"La lecture",d:["La danse","Le basket","Le dessin","La couture","Le théâtre"]},
-{s:2,q:"Environ combien de livres {2} disait-elle avoir déjà lus au début de votre discussion ?",a:"233",d:["33","123","323","433","73"]},
-{s:2,q:"Quelle est la seule série que {2} a regardée jusqu’au bout ?",a:"The Vampire Diaries",d:["Riverdale","Prison Break","Game of Thrones","Gossip Girl","Lucifer"]},
-{s:2,q:"Quel type de programme télé {2} aime-t-elle regarder ?",a:"Les documentaires",d:["Les télé-réalités","Les dessins animés","Les matchs de foot","Les émissions de cuisine"]},
-{s:2,q:"Quel manga {2} a-t-elle commencé à regarder ?",a:"One Piece",d:["Naruto","Dragon Ball","Death Note","Attack on Titan","Bleach"]},
-{s:2,q:"Lequel de ces artistes {2} a-t-elle cité parmi ceux qu’elle aime ?",a:"Damso",d:["Burna Boy","Fally Ipupa","Wizkid","Stromae","Tayc"]},
+// ---- Sur Radi (répond Jean-Eudes) ----
+{s:2,q:"Quelle est la date d’anniversaire de {2} ?",a:"18 avril",d:["16 avril","19 avril","18 mai","28 avril","18 mars"]},
+{s:2,q:"Quel est le signe astrologique de {2} ?",a:"Bélier",d:["Taureau","Poissons","Gémeaux","Verseau"]},
+{s:2,q:"Quelle est la couleur préférée de {2} ?",a:"Le rouge",d:["Le bordeaux","Le rose","L’orange","Le corail","Le grenat"]},
+{s:2,q:"Quel est le fruit préféré de {2} ?",a:"La pomme",d:["La poire","La pêche","La cerise","La prune"]},
+{s:2,q:"Quels fruits {2} n’aime pas du tout ?",a:"L’orange, l’ananas et la noix de coco",d:["L’orange, la mandarine et la noix de coco","Le citron, l’ananas et la noix de coco","L’orange, le pamplemousse et la banane","Le pamplemousse, l’ananas et la noix de cajou"]},
+{s:2,q:"Quel parfum {2} a-t-elle cité comme son préféré ?",a:"Bozzi orange",d:["Bozzi vanille","Bozzi rose","Bozzi musc","Bozzi menthe"]},
+{s:2,q:"Quelle est la grande passion de {2} ?",a:"La lecture",d:["L’écriture","La poésie","Le théâtre","La peinture"]},
+{s:2,q:"Environ combien de livres {2} disait-elle avoir déjà lus au début de votre discussion ?",a:"233",d:["223","232","243","333","323"]},
+{s:2,q:"Quelle est la seule série que {2} a regardée jusqu’au bout ?",a:"The Vampire Diaries",d:["The Originals","Twilight (la série)","Teen Wolf","Buffy contre les vampires","Legacies"]},
+{s:2,q:"Quel type de programme télé {2} aime-t-elle regarder ?",a:"Les documentaires",d:["Les reportages people","Les journaux télévisés","Les émissions culturelles","Les magazines de société"]},
+{s:2,q:"Quel manga {2} a-t-elle commencé à regarder ?",a:"One Piece",d:["Naruto","Bleach","Fairy Tail","Black Clover","Fullmetal Alchemist"]},
+{s:2,q:"Lequel de ces rappeurs {2} a-t-elle cité parmi ceux qu’elle aime ?",a:"Damso",d:["Booba","Gims","Orelsan","Kalash","Jul"]},
 {s:2,q:"Quel style de musique {2} n’a PAS cité dans « j’écoute de tout » ?",a:"Le jazz",d:["Le rap","Le zouk","Le traditionnel"]},
-{s:2,q:"Quelle fleur {2} aime-t-elle beaucoup pour son parfum ?",a:"Le mimosa",d:["La rose","La tulipe","Le jasmin","L’hibiscus","Le lys"]},
-{s:2,q:"Quel pays fait rêver {2} comme destination de voyage ?",a:"L’Égypte",d:["Le Japon","Le Canada","Le Brésil","L’Italie","L’Islande"]},
-{s:2,q:"Quel est le rêve « de niche » de {2} ?",a:"Avoir une montagne de livres rien que pour elle",d:["Vivre dans une cabane au bord de la mer","Posséder son propre restaurant","Devenir chanteuse","Avoir un jardin rempli de fleurs"]},
-{s:2,q:"Quel métier {2} vise-t-elle après l’université ?",a:"Professeure d’histoire-géographie",d:["Médecin","Avocate","Ingénieure","Infirmière","Architecte"]},
-{s:2,q:"Quelles matières {2} a-t-elle beaucoup révisées fin octobre ?",a:"Histoire et géographie",d:["Maths et physique","Philosophie et anglais","SVT et chimie","Droit et économie"]},
-{s:2,q:"Comment {2} se situe-t-elle avec les animaux ?",a:"Elle aime les chats, mais pas trop les chiens",d:["Elle adore les chiens, pas les chats","Elle déteste tous les animaux","Elle n’aime que les poules","Elle aime les chiens et les chats"]},
-{s:2,q:"Quel animal fait peur à {2}, même si elle a fini par porter un python à Ouidah ?",a:"Les serpents",d:["Les lézards","Les araignées","Les crocodiles","Les tortues"]},
-{s:2,q:"Est-ce que {2} sait faire des gâteaux ?",a:"Non, mais elle voudrait apprendre avec des chefs sur YouTube",d:["Oui, elle en fait chaque week-end","Non, et elle n’a aucune envie d’apprendre","Oui, elle est pâtissière en secret"]},
-{s:2,q:"À quelle heure {2} se couche-t-elle plutôt ?",a:"Vers 22 h – 22 h 30",d:["Vers minuit","Vers 2 h du matin","Vers 20 h","Vers 1 h"]},
-{s:2,q:"Quelle marque de téléphone utilise {2} ?",a:"Samsung",d:["iPhone","Tecno","Infinix","Redmi","Huawei"]},
-{s:2,q:"Quelle marque est le PC de {2} ?",a:"HP",d:["Dell","Lenovo","Mac","Asus","Acer"]},
-{s:2,q:"Quel réseau mobile utilise {2} ?",a:"MTN",d:["Moov","Celtiis","Orange","Glo"]},
-{s:2,q:"Combien de stickers {2} a-t-elle environ dans sa collection ?",a:"170",d:["17","70","370","700","1 000"]},
-{s:2,q:"Lequel de ces plats {2} a-t-elle cité parmi ses préférés ?",a:"L’igname pilée",d:["Le vanzou","Les haricots","Le cassoulet","La soupe de poisson"]},
-{s:2,q:"{2} est droitière ou gauchère ?",a:"Droitière",d:["Gauchère","Ambidextre","Elle ne sait pas"]},
-{s:2,q:"Côté papa, {2} est quelle position dans la fratrie ?",a:"Deuxième",d:["Première","Troisième","Dernière","Quatrième"]},
-{s:2,q:"Qui a parlé du manga « Les Carnets de l’apothicaire » à {2} ?",a:"Son petit frère",d:["Une amie","Sa cousine","Son oncle","{1}"]},
-{s:2,q:"Comment {2} se débrouille-t-elle en danse ?",a:"Elle se débrouille",d:["Elle est professionnelle","Elle ne danse jamais","Elle déteste ça","Elle donne des cours"]},
-{s:2,q:"Quels logiciels {2} a-t-elle appris pendant sa formation ?",a:"Premiere Pro et Photoshop",d:["AutoCAD et Archicad","Excel et Word","Illustrator et InDesign","Blender et Unity"]},
-{s:2,q:"Dans quelle école {2} étudie-t-elle ?",a:"L’ENS",d:["L’INSTI","L’IMSP","L’UAC (Calavi)","L’ENA"]},
-{s:2,q:"Quelle note faut-il avoir dans l’école de {2} pour valider ?",a:"12",d:["10","14","15","8"]},
-{s:2,q:"Dans quel hôtel chic {2} a-t-elle passé un bon moment en famille récemment ?",a:"Sofitel",d:["Golden Tulip","Novotel","Marina","Azalaï"]},
-{s:2,q:"Quel livre sur une grande figure historique {2} lisait-elle mi-décembre ?",a:"Celui sur Nelson Mandela",d:["Celui sur Thomas Sankara","Celui sur Gandhi","Celui sur Barack Obama","Celui sur Cléopâtre"]},
-{s:2,q:"Quelle est la plus grande peur de {2} ?",a:"Perdre ses parents et ne pas réussir dans la vie",d:["Rester seule dans le noir","Parler en public","Les hauteurs","Prendre l’avion"]},
-// ---- Sur le joueur 1 (Jean-Eudes) : c'est le joueur 2 qui répond ----
-{s:1,q:"Quelle est la date d’anniversaire de {1} ?",a:"19 août",d:["18 avril","19 juillet","8 novembre","9 août","19 septembre"]},
-{s:1,q:"Quelle est la couleur préférée de {1} ?",a:"Le bleu",d:["Le rouge","Le vert","Le noir","Le blanc","Le orange"]},
-{s:1,q:"Quel est le fruit préféré de {1} ?",a:"La banane",d:["La pomme","La mangue","L’ananas","La fraise","L’orange"]},
-{s:1,q:"Quel fruit {1} n’arrive pas à manger cru ?",a:"La tomate",d:["L’orange","La noix de coco","La papaye","La banane"]},
-{s:1,q:"Quel est le plat préféré de {1} ?",a:"L’atassi",d:["L’igname pilée","Le thiep","L’achièkè","Le spaghetti"]},
-{s:1,q:"Quel parfum {1} a-t-il cité en premier ?",a:"Axe",d:["Bozzi orange","Dior Sauvage","Vanille","Bleu de Chanel"]},
-{s:1,q:"{1} est droitier ou gaucher ?",a:"Gaucher",d:["Droitier","Ambidextre","Il ne sait pas"]},
-{s:1,q:"Quelles études fait {1} ?",a:"Licence professionnelle en génie civil (3e année)",d:["Médecine","Droit","Informatique de gestion","Histoire-géographie","Architecture à l’étranger"]},
-{s:1,q:"Combien de temps {1} met-il à pied de chez lui à son université ?",a:"5 minutes",d:["15 minutes","30 minutes","1 heure","2 minutes"]},
-{s:1,q:"D’où est originaire la famille de {1} ?",a:"Abomey-Calavi",d:["Ouidah","Parakou","Cotonou","Lokossa"]},
-{s:1,q:"Dans quelle ville {1} a-t-il grandi ?",a:"Porto-Novo",d:["Cotonou","Parakou","Lokossa","Abomey"]},
-{s:1,q:"Pourquoi y a-t-il « Dossou » dans le nom de {1} ?",a:"Parce qu’il vient après des jumeaux",d:["Parce qu’il est né un lundi","Parce que c’est le nom de son grand-père","Parce qu’il est le dernier de la famille"]},
-{s:1,q:"Comment les amis de {1} l’appellent-ils ?",a:"Eudes",d:["Jean","Avo","Jeannot","Dossou"]},
-{s:1,q:"Quel est le rêve de {1} ?",a:"Réaliser un film où il joue dans une famille d’agents secrets",d:["Écrire un roman à succès","Devenir footballeur","Ouvrir un restaurant","Construire le plus haut gratte-ciel d’Afrique"]},
-{s:1,q:"Combien de chats y a-t-il chez {1}, dont il ne s’approche jamais ?",a:"Deux",d:["Un","Trois","Aucun","Cinq"]},
-{s:1,q:"Qu’est-ce qui a poursuivi {1} quand il était enfant ?",a:"Un chien",d:["Un chat","Une chèvre","Un taureau","Un serpent"]},
-{s:1,q:"Quel instrument fait partie des rêves d’enfance de {1} ?",a:"La guitare",d:["Le piano","La batterie","Le violon","La flûte"]},
-{s:1,q:"À quel jeu {1} a-t-il proposé à {2} de jouer en ligne ?",a:"Les échecs",d:["Les dames","Le Ludo","Le Scrabble","Le Monopoly"]},
-{s:1,q:"Quel est, selon {1}, l’un de ses défauts ?",a:"Il s’attache trop vite à ses proches",d:["Il est toujours en retard","Il est très paresseux","Il s’énerve pour rien","Il ne dit jamais ce qu’il pense"]},
-{s:1,q:"Quand {1} dort-il vraiment bien ?",a:"Quand il est à la maison",d:["À la bibliothèque","En cours","Dans le bus","Jamais"]},
-{s:1,q:"Combien de matières par semestre {1} a-t-il environ ?",a:"16",d:["6","10","24","30"]},
-{s:1,q:"Quelle IA {1} a-t-il dit utiliser pour aller plus vite ?",a:"Claude",d:["ChatGPT","Gemini","Copilot","Siri"]},
-{s:1,q:"Que veut faire {1} après sa licence ?",a:"Postuler dans des universités à l’étranger",d:["Arrêter les études","Rester dans la même université","Devenir comptable","Ouvrir un cabinet tout de suite"]},
-{s:1,q:"Qu’a fait {1} avec des amis sans jamais aller en studio ?",a:"Écrire des chansons",d:["Enregistrer un album","Monter un orchestre","Tourner un clip","Faire du théâtre"]},
-{s:1,q:"Quel livre de développement personnel {1} a-t-il lu ?",a:"Père riche, père pauvre",d:["L’Alchimiste","Les 7 habitudes","Réfléchissez et devenez riche","Le Pouvoir du moment présent"]},
-{s:1,q:"Que fait souvent {1} le soir sur son ordinateur ?",a:"Il code",d:["Il joue à GTA","Il regarde des séries","Il monte des vidéos","Il dessine"]},
-{s:1,q:"Combien {1} dit-il qu’est réellement la bourse de licence ?",a:"445 000 F",d:["625 000 F","345 000 F","545 000 F","215 000 F"]},
-{s:1,q:"Que dit {1} de sa fatigue en journée ?",a:"Il reste hyperactif, il n’est presque jamais fatigué",d:["Il dort tout le temps","Il fait une sieste de 3 h","Il est épuisé dès 10 h","Il ne dort jamais la nuit"]},
+{s:2,q:"Quelle fleur {2} aime-t-elle beaucoup pour son parfum ?",a:"Le mimosa",d:["Le jasmin","Le lilas","La lavande","Le frangipanier"]},
+{s:2,q:"Quel pays fait rêver {2} comme destination de voyage ?",a:"L’Égypte",d:["Le Maroc","La Tunisie","La Jordanie","L’Éthiopie","La Turquie"]},
+{s:2,q:"Quel est le rêve « de niche » de {2} ?",a:"Avoir une montagne de livres rien que pour elle",d:["Avoir une bibliothèque géante rien que pour elle","Avoir une librairie à son nom","Passer une année entière à lire sans interruption","Avoir une maison remplie de livres anciens"]},
+{s:2,q:"Quel métier {2} vise-t-elle après l’université ?",a:"Professeure d’histoire-géographie",d:["Professeure de français","Professeure de philosophie","Inspectrice de l’éducation","Journaliste"]},
+{s:2,q:"Quelles matières {2} a-t-elle beaucoup révisées fin octobre ?",a:"Histoire et géographie",d:["Histoire et philosophie","Géographie et économie","Histoire et français","Géographie et SVT"]},
+{s:2,q:"Comment {2} se situe-t-elle avec les animaux ?",a:"Elle aime les chats, mais pas trop les chiens",d:["Elle aime les chiens, mais pas trop les chats","Elle aime les chats, mais pas du tout les poules","Elle aime les chiens et les chats, mais pas les singes","Elle n’aime que les oiseaux"]},
+{s:2,q:"Quel animal fait peur à {2}, même si elle a fini par porter un python à Ouidah ?",a:"Les serpents",d:["Les lézards","Les caméléons","Les crocodiles","Les scorpions"]},
+{s:2,q:"Est-ce que {2} sait faire des gâteaux ?",a:"Non, mais elle voudrait apprendre avec des chefs sur YouTube",d:["Non, mais elle voudrait apprendre avec sa maman","Non, mais elle voudrait suivre une formation en pâtisserie","Oui, mais seulement des gâteaux simples","Un peu, mais elle préfère la cuisine salée"]},
+{s:2,q:"À quelle heure {2} se couche-t-elle plutôt ?",a:"Vers 22 h – 22 h 30",d:["Vers 21 h","Vers 23 h 30","Vers minuit","Vers 22 h 45 – 23 h"]},
+{s:2,q:"Quelle marque de téléphone utilise {2} ?",a:"Samsung",d:["Tecno","Infinix","Xiaomi / Redmi","Oppo","Itel"]},
+{s:2,q:"Quelle marque est le PC de {2} ?",a:"HP",d:["Dell","Lenovo","Acer","Asus","Toshiba"]},
+{s:2,q:"Quel réseau mobile utilise {2} ?",a:"MTN",d:["Moov","Celtiis","Glo","Orange"]},
+{s:2,q:"Combien de stickers {2} a-t-elle environ dans sa collection ?",a:"170",d:["150","160","180","107","270"]},
+{s:2,q:"Lequel de ces plats {2} a-t-elle cité parmi ses préférés ?",a:"L’igname pilée",d:["L’igname frite","La pâte de maïs rouge","L’akassa","Le riz au gras","Le gari"]},
+{s:2,q:"Côté papa, {2} est quelle position dans la fratrie ?",a:"Deuxième",d:["Première","Troisième","Quatrième","Avant-dernière"]},
+{s:2,q:"Qui a parlé du manga « Les Carnets de l’apothicaire » à {2} ?",a:"Son petit frère",d:["Son grand frère","Sa petite sœur","Un cousin","Une camarade de classe"]},
+{s:2,q:"Quels logiciels {2} a-t-elle appris pendant sa formation ?",a:"Premiere Pro et Photoshop",d:["Premiere Pro et Illustrator","After Effects et Photoshop","Premiere Pro et Canva","Photoshop et Lightroom"]},
+{s:2,q:"Dans quelle école {2} étudie-t-elle ?",a:"L’ENS",d:["L’ENSET","L’ENI","L’ENA","L’UNSTIM"]},
+{s:2,q:"Quelle note faut-il avoir dans l’école de {2} pour valider ?",a:"12",d:["10","11","13","14"]},
+{s:2,q:"Dans quel hôtel chic {2} a-t-elle passé un bon moment en famille récemment ?",a:"Sofitel",d:["Novotel","Radisson","Golden Tulip","Marina Hôtel","Azalaï"]},
+{s:2,q:"Quel livre sur une grande figure historique {2} lisait-elle mi-décembre ?",a:"Celui sur Nelson Mandela",d:["Celui sur Kwame Nkrumah","Celui sur Patrice Lumumba","Celui sur Thomas Sankara","Celui sur Martin Luther King"]},
+{s:2,q:"Quelle est la plus grande peur de {2} ?",a:"Perdre ses parents et ne pas réussir dans la vie",d:["Perdre ses parents et tomber malade","Décevoir ses parents et rester seule","Ne pas trouver d’emploi et manquer d’argent","Perdre ses proches et être oubliée"]},
+// ---- Sur Jean-Eudes (répond Radi) ----
+{s:1,q:"Quelle est la date d’anniversaire de {1} ?",a:"19 août",d:["18 août","20 août","19 juillet","29 août","19 septembre"]},
+{s:1,q:"Quelle est la couleur préférée de {1} ?",a:"Le bleu",d:["Le bleu marine","Le turquoise","Le violet","Le vert","Le noir"]},
+{s:1,q:"Quel est le fruit préféré de {1} ?",a:"La banane",d:["La mangue","La papaye","L’ananas","La goyave"]},
+{s:1,q:"Quel fruit {1} n’arrive pas à manger cru ?",a:"La tomate",d:["Le concombre","L’avocat","La papaye","L’aubergine"]},
+{s:1,q:"Quel est le plat préféré de {1} ?",a:"L’atassi",d:["Le riz au gras","Le wassa-wassa","Le riz blanc sauce tomate","Le yassa"]},
+{s:1,q:"Quel parfum {1} a-t-il cité ?",a:"Axe",d:["Rexona","Nivea Men","Old Spice","Hugo Boss"]},
+{s:1,q:"Quelles études fait {1} ?",a:"Licence professionnelle en génie civil (3e année)",d:["Licence professionnelle en génie électrique (3e année)","Licence professionnelle en génie civil (2e année)","Licence professionnelle en architecture (3e année)","Licence professionnelle en bâtiment (3e année)"]},
+{s:1,q:"Combien de temps {1} met-il à pied de chez lui à son université ?",a:"5 minutes",d:["3 minutes","7 minutes","10 minutes","15 minutes"]},
+{s:1,q:"D’où est originaire la famille de {1} ?",a:"Abomey-Calavi",d:["Allada","Ouidah","Sèmè-Kpodji","Abomey"]},
+{s:1,q:"Dans quelle ville {1} a-t-il grandi ?",a:"Porto-Novo",d:["Sèmè-Podji","Adjarra","Cotonou","Calavi"]},
+{s:1,q:"Pourquoi y a-t-il « Dossou » dans le nom de {1} ?",a:"Parce qu’il vient après des jumeaux",d:["Parce qu’il est né juste avant des jumeaux","Parce qu’il est lui-même un jumeau","Parce qu’il est le dernier de la famille","Parce qu’il est le premier fils de la famille"]},
+{s:1,q:"Comment les amis de {1} l’appellent-ils ?",a:"Eudes",d:["Eude","Jean-Eu","Jeannot","Dossou"]},
+{s:1,q:"Quel est le rêve de {1} ?",a:"Réaliser un film où il joue dans une famille d’agents secrets",d:["Réaliser un film où il joue un agent secret solitaire","Réaliser un film d’action avec sa famille","Réaliser une série sur une famille d’espions","Jouer dans un film de super-héros"]},
+{s:1,q:"Combien de chats y a-t-il chez {1}, dont il ne s’approche jamais ?",a:"Deux",d:["Un","Trois","Quatre"]},
+{s:1,q:"Qu’est-ce qui a poursuivi {1} quand il était enfant ?",a:"Un chien",d:["Une chèvre","Un mouton","Un coq","Une vache"]},
+{s:1,q:"Quel instrument fait partie des rêves d’enfance de {1} ?",a:"La guitare",d:["La basse","Le ukulélé","Le piano","Le violon"]},
+{s:1,q:"À quel jeu {1} a-t-il proposé à {2} de jouer en ligne ?",a:"Les échecs",d:["Les dames","Le jeu de go","Le backgammon","Le Scrabble"]},
+{s:1,q:"Quel est, selon {1}, l’un de ses défauts ?",a:"Il s’attache trop vite à ses proches",d:["Il s’attache trop vite aux gens qu’il vient de rencontrer","Il fait trop confiance à ses proches","Il donne trop de lui-même à ses amis","Il s’inquiète trop pour ses proches"]},
+{s:1,q:"Quand {1} dort-il vraiment bien ?",a:"Quand il est à la maison",d:["Quand il est chez un ami","Quand il est à la bibliothèque","Quand il est chez sa grand-mère","Quand il n’a pas de cours le lendemain"]},
+{s:1,q:"Combien de matières par semestre {1} a-t-il environ ?",a:"16",d:["12","14","18","20"]},
+{s:1,q:"Quelle IA {1} a-t-il dit utiliser pour aller plus vite ?",a:"Claude",d:["ChatGPT","Gemini","DeepSeek","Copilot"]},
+{s:1,q:"Que veut faire {1} après sa licence ?",a:"Postuler dans des universités à l’étranger",d:["Postuler dans des écoles d’ingénieurs au Bénin","Chercher un emploi dans une entreprise de BTP","Créer immédiatement sa propre entreprise","Faire un master au Bénin uniquement"]},
+{s:1,q:"Qu’a fait {1} avec des amis sans jamais aller en studio ?",a:"Écrire des chansons",d:["Composer des beats","Écrire des poèmes","Enregistrer des freestyles","Écrire des scénarios"]},
+{s:1,q:"Quel livre de développement personnel {1} a-t-il lu ?",a:"Père riche, père pauvre",d:["Père riche, père pauvre, le retour","Les 7 habitudes de ceux qui réalisent tout ce qu’ils entreprennent","L’Homme le plus riche de Babylone","Réfléchissez et devenez riche"]},
+{s:1,q:"Que fait souvent {1} le soir sur son ordinateur ?",a:"Il code",d:["Il dessine des plans","Il monte des vidéos","Il modélise en 3D","Il fait des maquettes"]},
+{s:1,q:"Combien {1} dit-il qu’est réellement la bourse de licence ?",a:"445 000 F",d:["415 000 F","425 000 F","455 000 F","545 000 F"]},
+{s:1,q:"Que dit {1} de sa fatigue en journée ?",a:"Il reste hyperactif, il n’est presque jamais fatigué",d:["Il est fatigué seulement le matin","Il est hyperactif la nuit et épuisé le jour","Il est fatigué dès qu’il travaille trop","Il tombe de sommeil après le repas"]},
 // ---- Sur votre discussion (les deux) ----
-{s:0,q:"Quel livre {1} a-t-il envoyé en premier à {2} pour qu’elle en fasse le résumé ?",a:"Orgueil et Préjugés (Jane Austen)",d:["Les Misérables","Père Goriot","Le Petit Prince","Une si longue lettre"]},
-{s:0,q:"Combien de pages fait ce livre envoyé par {1} ?",a:"672",d:["272","472","872","1 072"]},
-{s:0,q:"Quel jeu avez-vous joué ensemble début décembre ?",a:"Action ou vérité",d:["Qui est-ce ?","Cache-cache","Monopoly","Pendu"]},
-{s:0,q:"Quel est le premier message de {2} dans votre discussion ?",a:"« Cc c’est Radiath »",d:["« Bonjour, c’est {2} »","« Salut Eudes »","« Cc c’est moi »","« Bonsoir »"]},
-{s:0,q:"Qu’est-ce que {2} venait d’obtenir quand vous avez commencé à discuter ?",a:"Une bourse",d:["Son permis","Un nouveau téléphone","Un prix de lecture","Un stage"]},
-{s:0,q:"Quel mois avez-vous commencé à discuter ?",a:"Octobre",d:["Août","Septembre","Novembre","Décembre"]},
-{s:0,q:"Quel texte de présentation {1} a-t-il écrit en commençant : « Mes amis m’appellent Eudes » ?",a:"Il est étudiant en 3e année de génie civil",d:["Il est étudiant en droit","Il est professeur","Il est footballeur","Il est en terminale"]}
+{s:0,q:"Quel livre {1} a-t-il envoyé en premier à {2} pour qu’elle en fasse le résumé ?",a:"Orgueil et Préjugés (Jane Austen)",d:["Raison et Sentiments (Jane Austen)","Les Hauts de Hurlevent (Emily Brontë)","Jane Eyre (Charlotte Brontë)","Emma (Jane Austen)"]},
+{s:0,q:"Combien de pages fait ce livre envoyé par {1} ?",a:"672",d:["627","662","682","772"]},
+{s:0,q:"Quel jeu avez-vous joué ensemble début décembre ?",a:"Action ou vérité",d:["Vrai ou faux","Je n’ai jamais","Questions-réponses","Devine qui je suis"]},
+{s:0,q:"Quel est le premier message de {2} dans votre discussion ?",a:"« Cc c’est Radiath »",d:["« Cc c’est Radi »","« Coucou c’est Radiath »","« Bonsoir c’est Radiath »","« Cc c’est moi Radiath »"]},
+{s:0,q:"Qu’est-ce que {2} venait d’obtenir quand vous avez commencé à discuter ?",a:"Une bourse",d:["Une inscription","Un logement","Une place à l’université","Un emploi"]},
+{s:0,q:"En quel mois avez-vous commencé à discuter ?",a:"Octobre",d:["Septembre","Novembre","Août"]},
+{s:0,q:"Quel texte de présentation {1} a-t-il écrit en commençant : « Mes amis m’appellent Eudes » ?",a:"Il est étudiant en 3e année de génie civil",d:["Il est étudiant en 3e année d’architecture","Il est étudiant en 2e année de génie civil","Il est étudiant en master de génie civil","Il est ingénieur en génie civil"]}
 ];
 
 const $=id=>document.getElementById(id), app=$("app");
@@ -196,6 +200,11 @@ function fin(){
   <button class="btn ghost" id="who">Changer de joueur</button>`;
   $("again").onclick=demarrer;$("who").onclick=intro;
 }
+(function(){const h=document.getElementById("hearts");const c=["❤","♥","❤"];
+for(let k=0;k<16;k++){const e=document.createElement("span");e.textContent=c[k%3];
+e.style.left=Math.random()*100+"%";e.style.fontSize=(14+Math.random()*26)+"px";
+e.style.animationDuration=(9+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*18)+"s";
+e.style.setProperty("--dx",(Math.random()*80-40)+"px");h.appendChild(e)}})();
 intro();
 </script>
 </body>
