@@ -4,62 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>On se connaît à combien de % ?</title>
-<meta name="description" content="Quiz de 20 questions pour deux : à combien de pourcentage vous connaissez-vous ?">
+<meta name="description" content="Quiz à deux, chacun sur son téléphone : à combien de pourcentage vous connaissez-vous ?">
+<meta name="theme-color" content="#2a0711">
 <style>
-:root{--bg:#fff4f1;--card:#fff;--ink:#2a0d14;--mute:#7a5a62;--red:#b3122f;--red2:#7d0b20;--line:#f0cfd2;--ok:#1f8a4c;--ko:#c0262d;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#12070a;--card:#221015;--ink:#fbeaea;--mute:#c79aa3;--red:#e0344f;--red2:#9c1230;--line:#3d1b24;--ok:#3fc27a;--ko:#ff6b72}}
-*{box-sizing:border-box}
+:root{--bg1:#2a0711;--bg2:#4a0d1f;--card:rgba(255,255,255,.07);--cardb:rgba(255,255,255,.14);--ink:#fff3f1;--mute:#d9aab3;--red:#ff4d6d;--red2:#c9184a;--gold:#ffd6a5;--ok:#3ddc97;--ko:#ff5d6c;--on:#fff;--line:rgba(255,255,255,.16)}
+@media (prefers-color-scheme:light){:root{--bg1:#fff1ee;--bg2:#ffd9df;--card:rgba(255,255,255,.75);--cardb:#fff;--ink:#3a0d18;--mute:#8a5663;--red:#d6234a;--red2:#a30f33;--gold:#b45309;--ok:#12805a;--ko:#c0262d;--line:rgba(120,30,50,.18)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
-.app{width:100%;max-width:480px;padding:20px 18px 36px}
-h1{font-size:30px;line-height:1.15;margin:8px 0 10px}
-p{line-height:1.5;color:var(--mute);margin:0 0 14px;font:15px/1.5 system-ui,-apple-system,sans-serif}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
-.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--red);color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer;margin-top:12px}
-.btn:active{background:var(--red2)}
-.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
-label{display:block;font:600 13px system-ui,sans-serif;margin:12px 0 6px;color:var(--ink)}
-input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:16px system-ui,sans-serif}
-input:focus{outline:none;border-color:var(--red)}
-.err{color:var(--ko);font:14px system-ui,sans-serif;min-height:20px;margin:10px 0 0}
-.top{display:flex;justify-content:space-between;font:13px system-ui,sans-serif;color:var(--mute);margin-bottom:10px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
-.who{display:inline-block;background:var(--red);color:var(--on);font:600 13px system-ui,sans-serif;padding:5px 11px;border-radius:20px;margin-bottom:12px}
-.q{font-size:21px;line-height:1.3;margin:0 0 16px;color:var(--ink)}
-.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:16px system-ui,sans-serif;cursor:pointer}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
-.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent)}
-.fb{font:14px system-ui,sans-serif;color:var(--mute);min-height:20px;margin:4px 0 0}
-.big{font-size:72px;font-weight:700;color:var(--red);text-align:center;line-height:1;margin:4px 0}
-.msg{text-align:center;font-size:19px;margin:8px 0 16px}
-.row{display:flex;gap:10px}.row .card{flex:1;text-align:center;padding:14px 8px}
-.row b{display:block;font-size:26px;color:var(--red)}
-.row span{font:13px system-ui,sans-serif;color:var(--mute)}
-.miss{font:14px/1.45 system-ui,sans-serif;color:var(--ink);border-top:1px solid var(--line);padding:9px 0}
-.miss small{display:block;color:var(--mute)}
+body{color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(120% 80% at 80% -10%,var(--bg2),transparent 60%),radial-gradient(90% 60% at 0% 110%,var(--bg2),transparent 55%),var(--bg1);background-attachment:fixed;display:flex;justify-content:center;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.app{position:relative;z-index:2;width:100%;max-width:480px;padding:22px 18px 40px}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.hearts svg{position:absolute;bottom:-60px;fill:var(--red);opacity:0;filter:drop-shadow(0 0 8px var(--red));animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) rotate(-10deg) scale(.8);opacity:0}12%{opacity:.28}85%{opacity:.14}100%{transform:translate(var(--dx),-115vh) rotate(14deg) scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}*{animation:none!important;transition:none!important}}
+h1{font-size:34px;line-height:1.1;margin:10px 0 12px;letter-spacing:-.5px}
+h1 em{color:var(--red);font-style:italic}
+p{margin:0 0 14px;color:var(--mute)}
+.logo{width:74px;height:74px;margin:6px 0 4px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,77,109,.45);animation:beat 1.4s ease-in-out infinite}
+.logo svg{width:36px;height:36px;fill:#fff}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
+.card{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:18px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.18);animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--red),var(--red2));color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer;margin-top:12px;box-shadow:0 8px 22px rgba(201,24,74,.35);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.who{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-top:12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,border-color .2s}
+.who:active{transform:scale(.98);border-color:var(--red)}
+.who i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--red),var(--red2));color:#fff;font:700 20px Georgia,serif;font-style:normal}
+.who b{display:block;font-size:18px}.who span{color:var(--mute);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
+.top b{color:var(--ink)}
+.seg{display:flex;gap:3px;margin-bottom:10px}
+.seg i{flex:1;height:5px;border-radius:5px;background:var(--line)}
+.seg i.done{background:var(--red)}.seg i.cur{background:var(--gold)}
+.timer{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--red));transform-origin:left}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.q{font-size:22px;line-height:1.28;margin:0 0 16px;color:var(--ink)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 13px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);color:var(--ink);font:15.5px/1.35 system-ui,sans-serif;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt em{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:700 12px system-ui;font-style:normal;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent);animation:glow .5s}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent);animation:shake .4s}
+.opt.ok em{background:var(--ok);color:#06281b}.opt.ko em{background:var(--ko);color:#fff}
+.opt:disabled{cursor:default}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes glow{from{transform:scale(1.03)}to{transform:scale(1)}}
+.fb{min-height:22px;margin:4px 0 0;font-size:14px;color:var(--mute)}
 .hidden{display:none}
-
-.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.hearts span{position:absolute;bottom:-40px;color:var(--red);opacity:0;animation:monte linear infinite}
-@keyframes monte{0%{transform:translateY(0) translateX(0) scale(.8);opacity:0}10%{opacity:.22}90%{opacity:.12}100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.1);opacity:0}}
-.app{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.hearts{display:none}}
+.ringwrap{position:relative;width:190px;height:190px;margin:4px auto 6px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ringwrap .bg{stroke:var(--line)}
+.ringwrap .fg{stroke:url(#g);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.pct{position:absolute;inset:0;display:grid;place-items:center;font:700 54px Georgia,serif;color:var(--ink)}
+.pct small{font-size:24px;color:var(--red)}
+.lvl{text-align:center;font-size:20px;margin:4px 0 14px}
+.stats{display:flex;gap:8px;margin-bottom:6px}
+.stats div{flex:1;text-align:center;padding:10px 4px;border-radius:14px;border:1px solid var(--line)}
+.stats b{display:block;font-size:19px}.stats span{font-size:11.5px;color:var(--mute)}
+.miss{font-size:14px;border-top:1px solid var(--line);padding:9px 0;color:var(--ink)}
+.miss small{display:block;color:var(--ok);margin-top:2px}
+.date{text-align:center;font-size:12.5px;margin:10px 0 0;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="hearts" id="hearts" aria-hidden="true"></div>
 <div class="app" id="app"></div>
 <script>
-/* Chaque question : s = sujet (1 = joueur 1 / Jean-Eudes, 2 = joueur 2 / Radi, 0 = sujet commun),
-   a = bonne réponse, d = mauvaises réponses possibles (3 sont tirées au hasard).
-   {1} et {2} sont remplacés par les prénoms saisis. */
-const Q=[
+/* s : 1 = sur Jean-Eudes (répond Radi) · 2 = sur Radi (répond Jean-Eudes) · 0 = sur votre discussion
+   a : bonne réponse · d : mauvaises réponses · f : phrase pour les questions « vraie / fausse » (◻ = valeur) */
+const OLD=[
 // ---- Sur Radi (répond Jean-Eudes) ----
-{s:2,q:"Quelle est la date d’anniversaire de {2} ?",a:"18 avril",d:["16 avril","19 avril","18 mai","28 avril","18 mars"]},
-{s:2,q:"Quel est le signe astrologique de {2} ?",a:"Bélier",d:["Taureau","Poissons","Gémeaux","Verseau"]},
-{s:2,q:"Quelle est la couleur préférée de {2} ?",a:"Le rouge",d:["Le bordeaux","Le rose","L’orange","Le corail","Le grenat"]},
-{s:2,q:"Quel est le fruit préféré de {2} ?",a:"La pomme",d:["La poire","La pêche","La cerise","La prune"]},
+{s:2,q:"Quelle est la date d’anniversaire de {2} ?",a:"18 avril",d:["16 avril","19 avril","18 mai","28 avril","18 mars"],f:"◻ : c’est la date d’anniversaire de {2}."},
+{s:2,q:"Quel est le signe astrologique de {2} ?",a:"Bélier",d:["Taureau","Poissons","Gémeaux","Verseau"],f:"◻ est le signe astrologique de {2}."},
+{s:2,q:"Quelle est la couleur préférée de {2} ?",a:"Le rouge",d:["Le bordeaux","Le rose","L’orange","Le corail","Le grenat"],f:"◻ est la couleur préférée de {2}."},
+{s:2,q:"Quel est le fruit préféré de {2} ?",a:"La pomme",d:["La poire","La pêche","La cerise","La prune"],f:"◻ est le fruit préféré de {2}."},
 {s:2,q:"Quels fruits {2} n’aime pas du tout ?",a:"L’orange, l’ananas et la noix de coco",d:["L’orange, la mandarine et la noix de coco","Le citron, l’ananas et la noix de coco","L’orange, le pamplemousse et la banane","Le pamplemousse, l’ananas et la noix de cajou"]},
 {s:2,q:"Quel parfum {2} a-t-elle cité comme son préféré ?",a:"Bozzi orange",d:["Bozzi vanille","Bozzi rose","Bozzi musc","Bozzi menthe"]},
 {s:2,q:"Quelle est la grande passion de {2} ?",a:"La lecture",d:["L’écriture","La poésie","Le théâtre","La peinture"]},
@@ -78,46 +101,46 @@ const Q=[
 {s:2,q:"Quel animal fait peur à {2}, même si elle a fini par porter un python à Ouidah ?",a:"Les serpents",d:["Les lézards","Les caméléons","Les crocodiles","Les scorpions"]},
 {s:2,q:"Est-ce que {2} sait faire des gâteaux ?",a:"Non, mais elle voudrait apprendre avec des chefs sur YouTube",d:["Non, mais elle voudrait apprendre avec sa maman","Non, mais elle voudrait suivre une formation en pâtisserie","Oui, mais seulement des gâteaux simples","Un peu, mais elle préfère la cuisine salée"]},
 {s:2,q:"À quelle heure {2} se couche-t-elle plutôt ?",a:"Vers 22 h – 22 h 30",d:["Vers 21 h","Vers 23 h 30","Vers minuit","Vers 22 h 45 – 23 h"]},
-{s:2,q:"Quelle marque de téléphone utilise {2} ?",a:"Samsung",d:["Tecno","Infinix","Xiaomi / Redmi","Oppo","Itel"]},
-{s:2,q:"Quelle marque est le PC de {2} ?",a:"HP",d:["Dell","Lenovo","Acer","Asus","Toshiba"]},
-{s:2,q:"Quel réseau mobile utilise {2} ?",a:"MTN",d:["Moov","Celtiis","Glo","Orange"]},
-{s:2,q:"Combien de stickers {2} a-t-elle environ dans sa collection ?",a:"170",d:["150","160","180","107","270"]},
+{s:2,q:"Quelle marque de téléphone utilise {2} ?",a:"Samsung",d:["Tecno","Infinix","Xiaomi / Redmi","Oppo","Itel"],f:"◻ est la marque de téléphone de {2}."},
+{s:2,q:"Quelle marque est le PC de {2} ?",a:"HP",d:["Dell","Lenovo","Acer","Asus","Toshiba"],f:"◻ est la marque du PC de {2}."},
+{s:2,q:"Quel réseau mobile utilise {2} ?",a:"MTN",d:["Moov","Celtiis","Glo","Orange"],f:"◻ est le réseau mobile de {2}."},
+{s:2,q:"Combien de stickers {2} a-t-elle environ dans sa collection ?",a:"170",d:["150","160","180","107","270"],f:"◻ : c’est environ le nombre de stickers de {2}."},
 {s:2,q:"Lequel de ces plats {2} a-t-elle cité parmi ses préférés ?",a:"L’igname pilée",d:["L’igname frite","La pâte de maïs rouge","L’akassa","Le riz au gras","Le gari"]},
 {s:2,q:"Côté papa, {2} est quelle position dans la fratrie ?",a:"Deuxième",d:["Première","Troisième","Quatrième","Avant-dernière"]},
 {s:2,q:"Qui a parlé du manga « Les Carnets de l’apothicaire » à {2} ?",a:"Son petit frère",d:["Son grand frère","Sa petite sœur","Un cousin","Une camarade de classe"]},
 {s:2,q:"Quels logiciels {2} a-t-elle appris pendant sa formation ?",a:"Premiere Pro et Photoshop",d:["Premiere Pro et Illustrator","After Effects et Photoshop","Premiere Pro et Canva","Photoshop et Lightroom"]},
 {s:2,q:"Dans quelle école {2} étudie-t-elle ?",a:"L’ENS",d:["L’ENSET","L’ENI","L’ENA","L’UNSTIM"]},
-{s:2,q:"Quelle note faut-il avoir dans l’école de {2} pour valider ?",a:"12",d:["10","11","13","14"]},
+{s:2,q:"Quelle note faut-il avoir dans l’école de {2} pour valider ?",a:"12",d:["10","11","13","14"],f:"◻ : c’est la note qu’il faut pour valider dans l’école de {2}."},
 {s:2,q:"Dans quel hôtel chic {2} a-t-elle passé un bon moment en famille récemment ?",a:"Sofitel",d:["Novotel","Radisson","Golden Tulip","Marina Hôtel","Azalaï"]},
 {s:2,q:"Quel livre sur une grande figure historique {2} lisait-elle mi-décembre ?",a:"Celui sur Nelson Mandela",d:["Celui sur Kwame Nkrumah","Celui sur Patrice Lumumba","Celui sur Thomas Sankara","Celui sur Martin Luther King"]},
 {s:2,q:"Quelle est la plus grande peur de {2} ?",a:"Perdre ses parents et ne pas réussir dans la vie",d:["Perdre ses parents et tomber malade","Décevoir ses parents et rester seule","Ne pas trouver d’emploi et manquer d’argent","Perdre ses proches et être oubliée"]},
 // ---- Sur Jean-Eudes (répond Radi) ----
-{s:1,q:"Quelle est la date d’anniversaire de {1} ?",a:"19 août",d:["18 août","20 août","19 juillet","29 août","19 septembre"]},
-{s:1,q:"Quelle est la couleur préférée de {1} ?",a:"Le bleu",d:["Le bleu marine","Le turquoise","Le violet","Le vert","Le noir"]},
-{s:1,q:"Quel est le fruit préféré de {1} ?",a:"La banane",d:["La mangue","La papaye","L’ananas","La goyave"]},
+{s:1,q:"Quelle est la date d’anniversaire de {1} ?",a:"19 août",d:["18 août","20 août","19 juillet","29 août","19 septembre"],f:"◻ : c’est la date d’anniversaire de {1}."},
+{s:1,q:"Quelle est la couleur préférée de {1} ?",a:"Le bleu",d:["Le bleu marine","Le turquoise","Le violet","Le vert","Le noir"],f:"◻ est la couleur préférée de {1}."},
+{s:1,q:"Quel est le fruit préféré de {1} ?",a:"La banane",d:["La mangue","La papaye","L’ananas","La goyave"],f:"◻ est le fruit préféré de {1}."},
 {s:1,q:"Quel fruit {1} n’arrive pas à manger cru ?",a:"La tomate",d:["Le concombre","L’avocat","La papaye","L’aubergine"]},
-{s:1,q:"Quel est le plat préféré de {1} ?",a:"L’atassi",d:["Le riz au gras","Le wassa-wassa","Le riz blanc sauce tomate","Le yassa"]},
-{s:1,q:"Quel parfum {1} a-t-il cité ?",a:"Axe",d:["Rexona","Nivea Men","Old Spice","Hugo Boss"]},
+{s:1,q:"Quel est le plat préféré de {1} ?",a:"L’atassi",d:["Le riz au gras","Le wassa-wassa","Le riz blanc sauce tomate","Le yassa"],f:"◻ est le plat préféré de {1}."},
+{s:1,q:"Quel parfum {1} a-t-il cité ?",a:"Axe",d:["Rexona","Nivea Men","Old Spice","Hugo Boss"],f:"◻ est le parfum que {1} a cité."},
 {s:1,q:"Quelles études fait {1} ?",a:"Licence professionnelle en génie civil (3e année)",d:["Licence professionnelle en génie électrique (3e année)","Licence professionnelle en génie civil (2e année)","Licence professionnelle en architecture (3e année)","Licence professionnelle en bâtiment (3e année)"]},
-{s:1,q:"Combien de temps {1} met-il à pied de chez lui à son université ?",a:"5 minutes",d:["3 minutes","7 minutes","10 minutes","15 minutes"]},
-{s:1,q:"D’où est originaire la famille de {1} ?",a:"Abomey-Calavi",d:["Allada","Ouidah","Sèmè-Kpodji","Abomey"]},
-{s:1,q:"Dans quelle ville {1} a-t-il grandi ?",a:"Porto-Novo",d:["Sèmè-Podji","Adjarra","Cotonou","Calavi"]},
+{s:1,q:"Combien de temps {1} met-il à pied de chez lui à son université ?",a:"5 minutes",d:["3 minutes","7 minutes","10 minutes","15 minutes"],f:"◻ : c’est le trajet à pied de {1} jusqu’à son université."},
+{s:1,q:"D’où est originaire la famille de {1} ?",a:"Abomey-Calavi",d:["Allada","Ouidah","Sèmè-Kpodji","Abomey"],f:"◻ est la ville d’origine de la famille de {1}."},
+{s:1,q:"Dans quelle ville {1} a-t-il grandi ?",a:"Porto-Novo",d:["Sèmè-Podji","Adjarra","Cotonou","Calavi"],f:"◻ est la ville où {1} a grandi."},
 {s:1,q:"Pourquoi y a-t-il « Dossou » dans le nom de {1} ?",a:"Parce qu’il vient après des jumeaux",d:["Parce qu’il est né juste avant des jumeaux","Parce qu’il est lui-même un jumeau","Parce qu’il est le dernier de la famille","Parce qu’il est le premier fils de la famille"]},
 {s:1,q:"Comment les amis de {1} l’appellent-ils ?",a:"Eudes",d:["Eude","Jean-Eu","Jeannot","Dossou"]},
 {s:1,q:"Quel est le rêve de {1} ?",a:"Réaliser un film où il joue dans une famille d’agents secrets",d:["Réaliser un film où il joue un agent secret solitaire","Réaliser un film d’action avec sa famille","Réaliser une série sur une famille d’espions","Jouer dans un film de super-héros"]},
-{s:1,q:"Combien de chats y a-t-il chez {1}, dont il ne s’approche jamais ?",a:"Deux",d:["Un","Trois","Quatre"]},
+{s:1,q:"Combien de chats y a-t-il chez {1}, dont il ne s’approche jamais ?",a:"Deux",d:["Un","Trois","Quatre"],f:"◻ : c’est le nombre de chats chez {1}."},
 {s:1,q:"Qu’est-ce qui a poursuivi {1} quand il était enfant ?",a:"Un chien",d:["Une chèvre","Un mouton","Un coq","Une vache"]},
-{s:1,q:"Quel instrument fait partie des rêves d’enfance de {1} ?",a:"La guitare",d:["La basse","Le ukulélé","Le piano","Le violon"]},
+{s:1,q:"Quel instrument fait partie des rêves d’enfance de {1} ?",a:"La guitare",d:["La basse","Le ukulélé","Le piano","Le violon"],f:"◻ est l’instrument dont {1} rêvait enfant."},
 {s:1,q:"À quel jeu {1} a-t-il proposé à {2} de jouer en ligne ?",a:"Les échecs",d:["Les dames","Le jeu de go","Le backgammon","Le Scrabble"]},
 {s:1,q:"Quel est, selon {1}, l’un de ses défauts ?",a:"Il s’attache trop vite à ses proches",d:["Il s’attache trop vite aux gens qu’il vient de rencontrer","Il fait trop confiance à ses proches","Il donne trop de lui-même à ses amis","Il s’inquiète trop pour ses proches"]},
 {s:1,q:"Quand {1} dort-il vraiment bien ?",a:"Quand il est à la maison",d:["Quand il est chez un ami","Quand il est à la bibliothèque","Quand il est chez sa grand-mère","Quand il n’a pas de cours le lendemain"]},
-{s:1,q:"Combien de matières par semestre {1} a-t-il environ ?",a:"16",d:["12","14","18","20"]},
-{s:1,q:"Quelle IA {1} a-t-il dit utiliser pour aller plus vite ?",a:"Claude",d:["ChatGPT","Gemini","DeepSeek","Copilot"]},
+{s:1,q:"Combien de matières par semestre {1} a-t-il environ ?",a:"16",d:["12","14","18","20"],f:"◻ : c’est le nombre de matières de {1} par semestre."},
+{s:1,q:"Quelle IA {1} a-t-il dit utiliser pour aller plus vite ?",a:"Claude",d:["ChatGPT","Gemini","DeepSeek","Copilot"],f:"◻ est l’IA que {1} a dit utiliser pour aller plus vite."},
 {s:1,q:"Que veut faire {1} après sa licence ?",a:"Postuler dans des universités à l’étranger",d:["Postuler dans des écoles d’ingénieurs au Bénin","Chercher un emploi dans une entreprise de BTP","Créer immédiatement sa propre entreprise","Faire un master au Bénin uniquement"]},
 {s:1,q:"Qu’a fait {1} avec des amis sans jamais aller en studio ?",a:"Écrire des chansons",d:["Composer des beats","Écrire des poèmes","Enregistrer des freestyles","Écrire des scénarios"]},
 {s:1,q:"Quel livre de développement personnel {1} a-t-il lu ?",a:"Père riche, père pauvre",d:["Père riche, père pauvre, le retour","Les 7 habitudes de ceux qui réalisent tout ce qu’ils entreprennent","L’Homme le plus riche de Babylone","Réfléchissez et devenez riche"]},
 {s:1,q:"Que fait souvent {1} le soir sur son ordinateur ?",a:"Il code",d:["Il dessine des plans","Il monte des vidéos","Il modélise en 3D","Il fait des maquettes"]},
-{s:1,q:"Combien {1} dit-il qu’est réellement la bourse de licence ?",a:"445 000 F",d:["415 000 F","425 000 F","455 000 F","545 000 F"]},
+{s:1,q:"Combien {1} dit-il qu’est réellement la bourse de licence ?",a:"445 000 F",d:["415 000 F","425 000 F","455 000 F","545 000 F"],f:"◻ : c’est le montant réel de la bourse de licence selon {1}."},
 {s:1,q:"Que dit {1} de sa fatigue en journée ?",a:"Il reste hyperactif, il n’est presque jamais fatigué",d:["Il est fatigué seulement le matin","Il est hyperactif la nuit et épuisé le jour","Il est fatigué dès qu’il travaille trop","Il tombe de sommeil après le repas"]},
 // ---- Sur votre discussion (les deux) ----
 {s:0,q:"Quel livre {1} a-t-il envoyé en premier à {2} pour qu’elle en fasse le résumé ?",a:"Orgueil et Préjugés (Jane Austen)",d:["Raison et Sentiments (Jane Austen)","Les Hauts de Hurlevent (Emily Brontë)","Jane Eyre (Charlotte Brontë)","Emma (Jane Austen)"]},
@@ -128,83 +151,196 @@ const Q=[
 {s:0,q:"En quel mois avez-vous commencé à discuter ?",a:"Octobre",d:["Septembre","Novembre","Août"]},
 {s:0,q:"Quel texte de présentation {1} a-t-il écrit en commençant : « Mes amis m’appellent Eudes » ?",a:"Il est étudiant en 3e année de génie civil",d:["Il est étudiant en 3e année d’architecture","Il est étudiant en 2e année de génie civil","Il est étudiant en master de génie civil","Il est ingénieur en génie civil"]}
 ];
+const NEW=[
+// ===== NOUVELLES QUESTIONS (sur Radi, répond Jean-Eudes) =====
+{s:2,q:"Quel âge a {2} ?",a:"18 ans",d:["17 ans","19 ans","20 ans","21 ans"],f:"◻ : c’est l’âge de {2}."},
+{s:2,q:"Quel âge a la petite sœur de {2} ?",a:"13 ans",d:["11 ans","12 ans","14 ans","15 ans"],f:"◻ : c’est l’âge de la petite sœur de {2}."},
+{s:2,q:"Quel âge a le petit frère de {2} ?",a:"3 ans",d:["2 ans","4 ans","5 ans","6 ans"],f:"◻ : c’est l’âge du petit frère de {2}."},
+{s:2,q:"Quel âge a le demi-frère aîné de {2} (côté papa) ?",a:"22 ans",d:["19 ans","20 ans","21 ans","24 ans"],f:"◻ : c’est l’âge du demi-frère aîné de {2}."},
+{s:2,q:"Que fait {2} quand elle s’ennuie à la maison ?",a:"Elle écrit son livre",d:["Elle écrit un journal intime","Elle écrit des poèmes","Elle écrit des chansons","Elle écrit des nouvelles"]},
+{s:2,q:"Quel jeu {2} a-t-elle appris avec son papa pendant les vacances ?",a:"Le Ludo",d:["Les dames","L’awalé","Le Scrabble","Le Monopoly"],f:"◻ est le jeu que {2} a appris avec son papa pendant les vacances."},
+{s:2,q:"Pourquoi les amis de {2} la traitent-ils parfois d’égoïste ?",a:"Parce qu’elle aime travailler seule",d:["Parce qu’elle ne prête jamais ses cahiers","Parce qu’elle répond tard aux messages","Parce qu’elle choisit toujours le restaurant","Parce qu’elle rentre toujours la première"]},
+{s:2,q:"Qu’est-ce que {2} n’aime pas du tout ?",a:"Écouter sa propre voix en audio",d:["Chanter à tue-tête","Le bruit des orages","Les longs trajets en moto","Les réunions de famille"]},
+{s:2,q:"Comment {2} décrit-elle son enfance ?",a:"D’une timidité morbide",d:["Très bavarde","Chef de bande","Très turbulente","Très capricieuse"]},
+{s:2,q:"Avec quoi {2} trouve-t-elle que son prénom ressemble ?",a:"Le radis",d:["Une radio","Un radar","Un radiateur","Une radiographie"]},
+{s:2,q:"Quels sont les horaires des cours de tronc commun de {2} ?",a:"De 8 h à 13 h",d:["De 7 h à 12 h","De 9 h à 14 h","De 8 h à 12 h","De 7 h à 13 h"],f:"◻ : ce sont les horaires des cours de tronc commun de {2}."},
+{s:2,q:"À quelle heure {2} aime-t-elle parfois se lever pour réviser ?",a:"2 h ou 3 h du matin",d:["Minuit","1 h du matin","4 h ou 5 h du matin","5 h ou 6 h du matin"]},
+{s:2,q:"Qui a forcé {2} à aller à la salle de sport (avec des courbatures le lendemain) ?",a:"Une de ses cousines",d:["Une amie de classe","Sa petite sœur","Son oncle","Sa voisine"]},
+{s:2,q:"Quel village fascine {2} au point de vouloir le visiter un jour ?",a:"Ganvié",d:["Ouidah","Grand-Popo","Possotomé","Abomey"]},
+{s:2,q:"Avec qui {2} est-elle allée au restaurant les trois fois dont elle se souvient ?",a:"Avec sa famille",d:["Avec ses amies","Avec ses cousines","Toute seule","Avec ses camarades de classe"]},
+{s:2,q:"Quel autre métier {2} a-t-elle déjà voulu faire ?",a:"Journaliste",d:["Avocate","Animatrice radio","Diplomate","Présentatrice télé"]},
+{s:2,q:"Qu’est-ce que {2} dit ne pas supporter chez les gens ?",a:"La trahison",d:["Le mensonge","L’hypocrisie","L’arrogance","L’indifférence"],f:"◻ : c’est ce que {2} supporte le moins chez les gens."},
+{s:2,q:"Que sa maman a-t-elle offert à {2} pour son anniversaire ?",a:"Une jolie chaîne",d:["Une bague","Une montre","Un bracelet","Un parfum"],f:"◻ : c’est le cadeau d’anniversaire que sa maman a offert à {2}."},
+{s:2,q:"Qui a offert le gâteau d’anniversaire de {2} ?",a:"Son papa",d:["Sa maman","Son grand frère","Sa grand-mère","Son oncle"]},
+// ===== NOUVELLES QUESTIONS (sur Jean-Eudes, répond Radi) =====
+{s:1,q:"Quel âge a {1} ?",a:"20 ans",d:["19 ans","21 ans","22 ans","18 ans"],f:"◻ : c’est l’âge de {1}."},
+{s:1,q:"Quel niveau d’anglais {1} dit-il avoir ?",a:"B1 (intermédiaire)",d:["A2 (élémentaire)","B2 (avancé)","C1 (autonome)","A1 (débutant)"],f:"◻ est le niveau d’anglais que {1} dit avoir."},
+{s:1,q:"Quel test d’anglais {1} doit-il passer ?",a:"Le TOEIC",d:["Le TOEFL","L’IELTS","Le Cambridge","Le DELF"],f:"◻ est le test d’anglais que {1} doit passer."},
+{s:1,q:"Quelle université {1} visait-il, mais où il n’a été classé qu’à titre payant ?",a:"L’IMSP",d:["L’EPAC","La FAST","L’ENSTP","L’INE"]},
+{s:1,q:"Comment s’appelle le concours où {1} était nominé et éligible à un trophée ?",a:"University Awards",d:["Youth Connekt","Digital Africa Awards","Student Excellence Prize","Jeunes Talents d’Afrique"]},
+{s:1,q:"Quelle promesse {1} s’est-il toujours faite ?",a:"Ne jamais être un frein au bonheur de ses proches",d:["Ne jamais abandonner ses études","Ne jamais décevoir son père","Ne jamais mentir à ceux qu’il aime","Ne jamais dépendre de personne"]},
+{s:1,q:"Quel aliment {1} évite-t-il sous toutes ses formes ?",a:"L’oignon",d:["L’ail","Le poireau","Le piment","Le gingembre"]},
+{s:1,q:"Quel aliment a donné une phobie à {1} quand il était petit ?",a:"Le haricot blanc",d:["Le haricot rouge","Le pois chiche","Le niébé","Le soja"],f:"◻ est l’aliment dont {1} avait la phobie, petit."},
+{s:1,q:"Combien de petites sœurs {1} a-t-il ?",a:"Deux",d:["Une","Trois","Quatre","Aucune"],f:"◻ : c’est le nombre de petites sœurs de {1}."},
+{s:1,q:"Quelle passion avait le grand frère de {1} qui fait médecine ?",a:"L’astronomie",d:["La botanique","La géologie","La chimie","La photographie"]},
+{s:1,q:"Quel métier {1} rêvait-il d’exercer quand il était en première ?",a:"Musicien",d:["Acteur","Footballeur","Chanteur","Architecte"],f:"◻ est le métier dont {1} rêvait en classe de première."},
+{s:1,q:"Quelle période de l’histoire {1} adore-t-il particulièrement ?",a:"L’Égypte antique",d:["La Rome antique","L’empire du Mali","La Grèce antique","L’empire du Dahomey"]},
+{s:1,q:"Dans dix ans, {1} aimerait que le Bénin soit parmi les premiers pays en quoi ?",a:"Taux de PIB, grâce à la culture et au tourisme",d:["Taux de PIB, grâce à l’agriculture et à l’industrie","Taux d’alphabétisation, grâce à l’éducation","Taux de croissance, grâce aux mines","Taux d’emploi, grâce au numérique"]},
+{s:1,q:"Quel conseil son père lui a-t-il toujours donné ?",a:"Ne jamais se comparer aux autres",d:["Ne jamais abandonner","Toujours dire la vérité","Toujours finir ce qu’on commence","Ne jamais dépendre de personne"]},
+{s:1,q:"Dans quel domaine sportif {1} était-il premier depuis tout jeune ?",a:"La course de vitesse",d:["Le saut en longueur","La course de fond","Le lancer de poids","Le saut en hauteur"],f:"◻ est le sport où {1} était premier depuis tout jeune."},
+{s:1,q:"Quelle place {1} a-t-il occupée au classement après sa chute de moyenne à cause de Facebook ?",a:"5e",d:["3e","4e","6e","7e"],f:"◻ : c’est le rang de {1} après sa chute à cause de Facebook."},
+{s:1,q:"Quelle moyenne a obtenue le cousin qui avait dépassé {1} ?",a:"17,83",d:["17,38","16,83","18,33","17,53"]},
+{s:1,q:"Quelle moyenne avait son frère (aujourd’hui en médecine) à son époque ?",a:"16,50",d:["16,05","15,50","17,50","16,15"]},
+{s:1,q:"Qu’a fait {1} devant un PDG pendant son stage ?",a:"Il a ri à un moment très sérieux",d:["Il s’est endormi en réunion","Il a renversé son café","Il a oublié son nom","Il s’est trompé de salle"]},
+{s:1,q:"Qui {1} a-t-il accusé d’avoir cassé le cadre photo de sa grand-mère ?",a:"Les chats",d:["Son petit frère","Sa petite sœur","Le vent","Le voisin"]},
+{s:1,q:"À qui {1} a-t-il fait croire qu’il était un robot ?",a:"À ses frères",d:["À ses sœurs","À ses cousins","À ses camarades","À ses parents"]},
+{s:1,q:"Devant environ combien de personnes {1} a-t-il fait sa présentation début décembre ?",a:"Une centaine",d:["Une cinquantaine","Deux cents","Cinq cents","Une trentaine"],f:"◻ : c’est le public de la présentation de {1} début décembre."},
+{s:1,q:"Combien d’étudiants y avait-il en première année dans la filière de {1} quand il y était ?",a:"100 (deux groupes de 50)",d:["50 (un seul groupe)","150 (trois groupes de 50)","200 (quatre groupes de 50)","500 (dix groupes de 50)"]},
+{s:1,q:"Quel style vestimentaire {1} n’aime-t-il pas trop ?",a:"Les habillements extravagants",d:["Les tenues trop classiques","Les costumes cravate","Les couleurs sombres","Les tenues de sport"]},
+{s:1,q:"Pourquoi {1} est-il retourné dans la voiture une heure après le début d’un spectacle ?",a:"Trop de bruit et trop de monde",d:["Il avait trop chaud","Il avait faim","Il n’aimait pas l’artiste","Il y avait trop de moustiques"]},
+{s:1,q:"Combien de temps dure la playlist de {1} ?",a:"7 heures",d:["3 heures","5 heures","9 heures","12 heures"],f:"◻ : c’est la durée de la playlist de {1}."},
+{s:1,q:"Combien de temps le rire de {1} peut-il durer ?",a:"5 minutes",d:["2 minutes","3 minutes","10 minutes","15 minutes"],f:"◻ : c’est la durée maximale du rire de {1}."},
+{s:1,q:"Quel téléphone {1} a-t-il recommandé comme son coup de cœur ?",a:"Le Samsung S24",d:["Le Samsung S23","Le Google Pixel 8","L’iPhone 15","Le Samsung A54"],f:"◻ est le téléphone coup de cœur de {1}."},
+{s:1,q:"À quel rythme {1} appelle-t-il son père ?",a:"Tous les soirs",d:["Tous les matins","Tous les dimanches","Une fois par semaine","Tous les midis"]},
+{s:1,q:"Quel jeu d’enfance {1} a-t-il hâte de rejouer, parce que « le 6 est sorti » ?",a:"GTA",d:["FIFA","Need for Speed","Call of Duty","Assassin’s Creed"]},
+{s:1,q:"À quoi ressemblait le gâteau des 20 ans de {1} ?",a:"À un gâteau de mariage",d:["À une maison","À un ballon de foot","À un livre","À une voiture"]},
+// ===== NOUVELLES QUESTIONS (votre discussion) =====
+{s:0,q:"Environ combien de messages {1} a-t-il envoyés depuis le début de votre discussion ?",a:"Environ 8 300",d:["Environ 6 900","Environ 7 500","Environ 9 500","Environ 10 800"]},
+{s:0,q:"Quel emoji {2} utilise-t-elle le plus ?",a:"☺️",d:["🥰","😂","🥹","🤭"]},
+{s:0,q:"Quel emoji {1} utilise-t-il le plus ?",a:"🥹",d:["😂","😌","😹","🤧"]},
+{s:0,q:"Quel jour avez-vous échangé le plus de messages ?",a:"8 décembre",d:["6 décembre","7 décembre","28 novembre","30 novembre"]},
+{s:0,q:"Quel jour votre discussion a-t-elle commencé ?",a:"1er octobre",d:["30 septembre","2 octobre","3 octobre","5 octobre"]},
+{s:0,q:"Quelle réponse courte {1} envoie-t-il le plus souvent à lui seul ?",a:"« D’accord »",d:["« Oui »","« Je vois »","« Ah d’accord »","« Okay »"]},
+{s:0,q:"Quelle réponse courte {2} envoie-t-elle le plus souvent ?",a:"« Okay ☺️ »",d:["« Ah je vois »","« D’accord »","« Oui »","« Cool »"]},
+{s:0,q:"Quel nom {1} a-t-il dit préférer pour appeler {2} fin novembre ?",a:"Radia",d:["Radiya","Radou","Radiath","Radi-chérie"]},
+{s:0,q:"Combien de stickers {1} a-t-il envoyés environ ?",a:"Environ 650",d:["Environ 450","Environ 550","Environ 750","Environ 900"]}
+];
+const Q=[...OLD.map(x=>({...x,old:1})),...NEW].map((x,id)=>({...x,id}));
 
 const $=id=>document.getElementById(id), app=$("app");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const KEY="quiz_vus_v3_";
-function lireVus(){try{return JSON.parse(localStorage.getItem(KEY+(typeof me!=="undefined"?me:""))||"[]")}catch(e){return[]}}
-function ecrireVus(v){try{localStorage.setItem(KEY+me,JSON.stringify(v))}catch(e){}}
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2 4.5 5.6 4.5c2.1 0 3.6 1.1 4.4 2.6.8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.3 3.9 3.6 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const KEY="quiz_vus_v4_", BEST="quiz_best_v4_";
+const lire=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-let me,N1="Jean-Eudes",N2="Radi",jeu,i,ok,rates;
+let me,N1="Jean-Eudes",N2="Radi",jeu,i,ok,streak,bestStreak,tot,rates,tm,t0;
 const fill=t=>t.replaceAll("{1}",N1).replaceAll("{2}",N2);
 const mon=()=>me===1?N1:N2, autre=()=>me===1?N2:N1;
-function choisir(n,sujet,vus){
-  const pool=Q.map((x,id)=>({...x,id})).filter(x=>x.s===sujet);
-  const neufs=shuffle(pool.filter(x=>!vus.includes(x.id)));
-  const anciens=shuffle(pool.filter(x=>vus.includes(x.id)));
-  return neufs.concat(anciens).slice(0,n);
+const phrase=(x,v)=>fill(x.f.replace("◻",v));
+
+/* ---- Choix des questions : les jamais-vues d’abord, nouvelles avant anciennes ---- */
+let seen=[];
+const rank=x=>{const p=seen.indexOf(x.id);return p<0?(x.old?-1:-2):p};
+const pick=(pool,n)=>shuffle(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,n);
+
+function construire(){
+  seen=lire(KEY+me)||[];
+  const part=me===1?2:1;
+  const sujet=Q.filter(x=>x.s===part), fpool=sujet.filter(x=>x.f);
+  const cibles=pick(fpool,4);                       // 2 « vraie » + 2 « fausse »
+  const sets=cibles.map((t,k)=>{
+    const vraie=k<2, autres=shuffle(fpool.filter(o=>o.id!==t.id)).slice(0,4);
+    const opts=vraie
+      ? [phrase(t,t.a),...autres.map(o=>phrase(o,shuffle(o.d)[0]))]
+      : [phrase(t,shuffle(t.d)[0]),...autres.map(o=>phrase(o,o.a))];
+    return {id:t.id,type:vraie?"vraie":"fausse",q:`Parmi ces phrases sur ${autre()}, laquelle est ${vraie?"VRAIE":"FAUSSE"} ?`,a:opts[0],o:shuffle(opts),sec:40};
+  });
+  const ids=new Set(cibles.map(c=>c.id));
+  const mk=x=>({id:x.id,type:"qcm",q:fill(x.q),a:fill(x.a),o:shuffle([x.a,...shuffle(x.d).slice(0,4)]).map(fill),sec:25});
+  const directs=pick(sujet.filter(x=>!ids.has(x.id)),12).map(mk);
+  const communs=pick(Q.filter(x=>x.s===0),4).map(mk);
+  return shuffle([...sets,...directs,...communs]);
 }
+function sauver(){
+  const u=jeu.map(x=>x.id);
+  seen=seen.filter(id=>!u.includes(id)).concat(u).slice(-400);
+  ecrire(KEY+me,seen);
+}
+
+/* ---- Écrans ---- */
 function intro(){
-  app.innerHTML=`<h1>On se connaît à combien de % ? ❤️</h1>
-  <p>20 questions tirées de votre vraie discussion, différentes à chaque partie. Chacun joue sur son téléphone : tu réponds à des questions sur l’autre, puis vous vous envoyez une capture de votre score.</p>
-  <div class="card"><label style="margin-top:0">Qui joue ?</label>
-  <button class="btn" id="p1">Je suis Jean-Eudes</button>
-  <button class="btn" id="p2">Je suis Radi</button></div>`;
+  clearInterval(tm);
+  app.innerHTML=`<div class="logo">${HEART}</div>
+  <h1 class="serif">On se connaît à <em>combien de %</em> ?</h1>
+  <p>20 questions tirées de votre vraie discussion, différentes à chaque partie et de plus en plus piégeuses. Chacun joue sur son téléphone, puis vous vous envoyez une capture de votre score.</p>
+  <div class="chips"><span class="chip">⏱ chrono par question</span><span class="chip">5 choix</span><span class="chip">vrai / faux piégeux</span></div>
+  <div class="card" style="margin-top:14px"><b>Qui joue ?</b>
+  <button class="who" id="p1"><i>J</i><div><b>Jean-Eudes</b><span>Questions sur Radi</span></div></button>
+  <button class="who" id="p2"><i>R</i><div><b>Radi</b><span>Questions sur Jean-Eudes</span></div></button></div>`;
   $("p1").onclick=()=>{me=1;demarrer()};
   $("p2").onclick=()=>{me=2;demarrer()};
 }
 function demarrer(){
-  const vus=lireVus();
-  const sujet=me===1?2:1; // on est interrogé sur l’autre personne
-  const a=choisir(16,sujet,vus), c=choisir(4,0,vus);
-  jeu=shuffle([...a,...c]);
-  const tous=new Set(vus);jeu.forEach(x=>tous.add(x.id));
-  ecrireVus(tous.size>=Q.length-8?jeu.map(x=>x.id):[...tous]);
-  i=0;ok=0;rates=[];
+  jeu=construire();sauver();
+  i=0;ok=0;streak=0;bestStreak=0;tot=0;rates=[];
   poser();
 }
 function poser(){
   const x=jeu[i];
-  const opts=shuffle([x.a,...shuffle(x.d).slice(0,3)]);
-  app.innerHTML=`<div class="top"><span>Question ${i+1} / ${jeu.length}</span><span>${esc(mon())} · ${ok} bonne${ok>1?"s":""}</span></div>
-  <div class="bar"><i style="width:${i/jeu.length*100}%"></i></div>
-  <div class="card"><span class="who">${esc(mon())}, que sais-tu de ${esc(autre())} ?</span>
-  <p class="q">${esc(fill(x.q))}</p><div id="opts"></div><p class="fb" id="fb"></p>
+  const tag=x.type==="vraie"?"Trouve la phrase vraie":x.type==="fausse"?"Trouve l’intrus : la phrase fausse":"Question "+(i+1);
+  app.innerHTML=`<div class="top"><span>Question <b>${i+1}</b> / ${jeu.length}</span><span>🔥 série <b id="st">${streak}</b> · <b>${ok}</b> ✓</span></div>
+  <div class="seg">${jeu.map((_,k)=>`<i class="${k<i?"done":k===i?"cur":""}"></i>`).join("")}</div>
+  <div class="timer"><i id="tbar"></i></div>
+  <div class="card"><div class="tag">${esc(tag)}</div>
+  <p class="q serif">${esc(x.q)}</p><div id="opts"></div><p class="fb" id="fb"></p>
   <button class="btn hidden" id="next">${i===jeu.length-1?"Voir mon score":"Suivant"}</button></div>`;
   const box=$("opts");
-  opts.forEach(t=>{
-    const b=document.createElement("button");b.className="opt";b.textContent=fill(t);
-    b.onclick=()=>{
-      const bon=t===x.a;
-      if(bon)ok++;else rates.push({q:fill(x.q),a:fill(x.a)});
-      [...box.children].forEach(c=>{c.disabled=true;if(c.textContent===fill(x.a))c.classList.add("ok")});
-      if(!bon)b.classList.add("ko");
-      $("fb").textContent=bon?"Bravo, tu la connais bien 😍":"Raté ! C’était : "+fill(x.a);
-      $("next").classList.remove("hidden");
-    };box.appendChild(b);
+  x.o.forEach((t,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<em>${"ABCDE"[k]}</em><span>${esc(t)}</span>`;
+    b.onclick=()=>repondre(b,t);box.appendChild(b);
   });
+  t0=Date.now();
+  const tbar=$("tbar");
+  tm=setInterval(()=>{
+    const r=1-(Date.now()-t0)/(x.sec*1000);
+    tbar.style.transform=`scaleX(${Math.max(r,0)})`;
+    if(r<=0)repondre(null,null);
+  },80);
+}
+function repondre(btn,t){
+  clearInterval(tm);
+  const x=jeu[i], box=$("opts");
+  const bon=t!==null&&t===x.a;
+  tot+=Math.min((Date.now()-t0)/1000,x.sec);
+  [...box.children].forEach(c=>{c.disabled=true;if(c.querySelector("span").textContent===x.a)c.classList.add("ok")});
+  if(bon){ok++;streak++;bestStreak=Math.max(bestStreak,streak)}
+  else{streak=0;rates.push({q:x.q,a:x.a});if(btn)btn.classList.add("ko")}
+  $("st").textContent=streak;
+  $("fb").textContent=t===null?"⏱ Temps écoulé ! Réponse : "+x.a:bon?"Bravo, tu la connais bien 😍":"Raté ! Bonne réponse : "+x.a;
+  $("next").classList.remove("hidden");
   $("next").onclick=()=>{i++;i<jeu.length?poser():fin()};
 }
 function fin(){
   const n=jeu.length,p=Math.round(ok/n*100);
-  const m=p>=90?"Tu la connais par cœur, impressionnant 🥰":p>=70?"Tu la connais vraiment bien 😍":p>=50?"Pas mal ! Il reste des choses à découvrir 😉":p>=30?"C’est un début, continue à discuter 🤭":"Il va falloir beaucoup parler encore 😂";
+  const niv=p>=95?"Âmes sœurs, imbattable 💞":p>=85?"Connexion exceptionnelle 😍":p>=70?"Tu la connais très bien 🥰":p>=50?"Pas mal, il reste des mystères 😉":p>=30?"Un bon début, continue à discuter 🤭":"Il faut beaucoup plus parler 😂";
+  const best=Math.max(p,(lire(BEST+me)||{p:0}).p);ecrire(BEST+me,{p:best});
   const date=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-  const liste=rates.length?`<p style="margin:16px 0 4px"><b>À retenir :</b></p>`+rates.map(r=>`<div class="miss">${esc(r.q)}<small>${esc(r.a)}</small></div>`).join(""):"";
-  app.innerHTML=`<div class="card"><p style="text-align:center;margin-bottom:0"><b>${esc(mon())}</b> connaît ${esc(autre())} à</p>
-  <div class="big">${p}%</div><p class="msg">${ok} bonne${ok>1?"s":""} réponse${ok>1?"s":""} sur ${n}<br>${m}</p>
-  <p style="text-align:center;font-size:13px;margin:0">${date}</p></div>
+  const liste=rates.length?`<div class="card"><b>À retenir</b>`+rates.map(r=>`<div class="miss">${esc(r.q)}<small>${esc(r.a)}</small></div>`).join("")+`</div>`:"";
+  app.innerHTML=`<div class="card" style="text-align:center">
+  <p style="margin:0"><b style="color:var(--ink)">${esc(mon())}</b> connaît ${esc(autre())} à</p>
+  <div class="ringwrap"><svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6a5"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs>
+  <circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
+  <div class="pct">${p}<small>%</small></div></div>
+  <div class="lvl serif">${niv}</div>
+  <div class="stats"><div><b>${ok}/${n}</b><span>bonnes réponses</span></div><div><b>${bestStreak}</b><span>meilleure série</span></div><div><b>${(tot/n).toFixed(1)}s</b><span>par question</span></div></div>
+  <div class="date">${date} · record personnel ${best}%</div></div>
   <p style="text-align:center">📸 Fais une capture d’écran de ce score et envoie-la à ${esc(autre())}.</p>
   ${liste}
   <button class="btn" id="again">Rejouer avec de nouvelles questions</button>
   <button class="btn ghost" id="who">Changer de joueur</button>`;
+  setTimeout(()=>{$("fg").style.strokeDashoffset=339.3*(1-p/100)},60);
   $("again").onclick=demarrer;$("who").onclick=intro;
 }
-(function(){const h=document.getElementById("hearts");const c=["❤","♥","❤"];
-for(let k=0;k<16;k++){const e=document.createElement("span");e.textContent=c[k%3];
-e.style.left=Math.random()*100+"%";e.style.fontSize=(14+Math.random()*26)+"px";
-e.style.animationDuration=(9+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*18)+"s";
-e.style.setProperty("--dx",(Math.random()*80-40)+"px");h.appendChild(e)}})();
+
+/* ---- Cœurs en arrière-plan ---- */
+(function(){const h=$("hearts");
+for(let k=0;k<20;k++){const d=document.createElement("div");d.innerHTML=HEART;const s=d.firstChild;
+const z=14+Math.random()*34;s.style.width=s.style.height=z+"px";s.style.left=Math.random()*100+"%";
+s.style.animationDuration=(10+Math.random()*12)+"s";s.style.animationDelay=(-Math.random()*20)+"s";
+s.style.setProperty("--dx",(Math.random()*120-60)+"px");h.appendChild(s)}})();
 intro();
 </script>
 </body>
