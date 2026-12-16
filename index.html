@@ -1,416 +1,861 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>On se connaît à combien de % ?</title>
-<meta name="description" content="Quiz à deux, chacun sur son téléphone : à combien de pourcentage vous connaissez-vous ?">
-<meta name="theme-color" content="#2a0711">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>U Vibs — Vêtements Professionnels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#2a0711;--bg2:#4a0d1f;--card:rgba(255,255,255,.07);--cardb:rgba(255,255,255,.14);--ink:#fff3f1;--mute:#d9aab3;--red:#ff4d6d;--red2:#c9184a;--gold:#ffd6a5;--ok:#3ddc97;--ko:#ff5d6c;--on:#fff;--line:rgba(255,255,255,.16)}
-@media (prefers-color-scheme:light){:root{--bg1:#fff1ee;--bg2:#ffd9df;--card:rgba(255,255,255,.75);--cardb:#fff;--ink:#3a0d18;--mute:#8a5663;--red:#d6234a;--red2:#a30f33;--gold:#b45309;--ok:#12805a;--ko:#c0262d;--line:rgba(120,30,50,.18)}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body{color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(120% 80% at 80% -10%,var(--bg2),transparent 60%),radial-gradient(90% 60% at 0% 110%,var(--bg2),transparent 55%),var(--bg1);background-attachment:fixed;display:flex;justify-content:center;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
-.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-.app{position:relative;z-index:2;width:100%;max-width:480px;padding:22px 18px 40px}
-.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.hearts svg{position:absolute;bottom:-60px;fill:var(--red);opacity:0;filter:drop-shadow(0 0 8px var(--red));animation:rise linear infinite}
-@keyframes rise{0%{transform:translate(0,0) rotate(-10deg) scale(.8);opacity:0}12%{opacity:.28}85%{opacity:.14}100%{transform:translate(var(--dx),-115vh) rotate(14deg) scale(1.15);opacity:0}}
-@media (prefers-reduced-motion:reduce){.hearts{display:none}*{animation:none!important;transition:none!important}}
-h1{font-size:34px;line-height:1.1;margin:10px 0 12px;letter-spacing:-.5px}
-h1 em{color:var(--red);font-style:italic}
-p{margin:0 0 14px;color:var(--mute)}
-.logo{width:74px;height:74px;margin:6px 0 4px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,77,109,.45);animation:beat 1.4s ease-in-out infinite}
-.logo svg{width:36px;height:36px;fill:#fff}
-@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
-.card{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:18px;margin-bottom:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.18);animation:pop .35s ease both}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.btn{display:block;width:100%;padding:15px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--red),var(--red2));color:var(--on);font:600 16px system-ui,sans-serif;cursor:pointer;margin-top:12px;box-shadow:0 8px 22px rgba(201,24,74,.35);transition:transform .12s}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
-.who{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-top:12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .12s,border-color .2s}
-.who:active{transform:scale(.98);border-color:var(--red)}
-.who i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--red),var(--red2));color:#fff;font:700 20px Georgia,serif;font-style:normal}
-.who b{display:block;font-size:18px}.who span{color:var(--mute);font-size:13px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
-.chip{font-size:12.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
-.top b{color:var(--ink)}
-.seg{display:flex;gap:3px;margin-bottom:10px}
-.seg i{flex:1;height:5px;border-radius:5px;background:var(--line)}
-.seg i.done{background:var(--red)}.seg i.cur{background:var(--gold)}
-.timer{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:16px}
-.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--red));transform-origin:left}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.q{font-size:22px;line-height:1.28;margin:0 0 16px;color:var(--ink)}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 13px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);color:var(--ink);font:15.5px/1.35 system-ui,sans-serif;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
-.opt:active:not(:disabled){transform:scale(.985)}
-.opt em{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:700 12px system-ui;font-style:normal;color:var(--ink)}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent);animation:glow .5s}
-.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent);animation:shake .4s}
-.opt.ok em{background:var(--ok);color:#06281b}.opt.ko em{background:var(--ko);color:#fff}
-.opt:disabled{cursor:default}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes glow{from{transform:scale(1.03)}to{transform:scale(1)}}
-.fb{min-height:22px;margin:4px 0 0;font-size:14px;color:var(--mute)}
-.hidden{display:none}
-.ringwrap{position:relative;width:190px;height:190px;margin:4px auto 6px}
-.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ringwrap circle{fill:none;stroke-width:11;stroke-linecap:round}
-.ringwrap .bg{stroke:var(--line)}
-.ringwrap .fg{stroke:url(#g);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
-.pct{position:absolute;inset:0;display:grid;place-items:center;font:700 54px Georgia,serif;color:var(--ink)}
-.pct small{font-size:24px;color:var(--red)}
-.lvl{text-align:center;font-size:20px;margin:4px 0 14px}
-.stats{display:flex;gap:8px;margin-bottom:6px}
-.stats div{flex:1;text-align:center;padding:10px 4px;border-radius:14px;border:1px solid var(--line)}
-.stats b{display:block;font-size:19px}.stats span{font-size:11.5px;color:var(--mute)}
-.miss{font-size:14px;border-top:1px solid var(--line);padding:9px 0;color:var(--ink)}
-.miss small{display:block;color:var(--ok);margin-top:2px}
-.date{text-align:center;font-size:12.5px;margin:10px 0 0;color:var(--mute)}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+--bg: #0c0c10;
+--surface: rgba(255,255,255,0.045);
+--surface-hover: rgba(255,255,255,0.075);
+--glass-border: rgba(255,255,255,0.10);
+--glass-border-strong: rgba(255,255,255,0.18);
+--blue: #2997FF;
+--purple: #BF5AF2;
+--mint: #30D158;
+--gold: #FFD60A;
+--red: #FF453A;
+--text: #F5F5F7;
+--text-2: rgba(245,245,247,0.60);
+--text-3: rgba(245,245,247,0.35);
+--radius-xl: 28px;
+--radius-2xl: 40px;
+--radius-pill: 100px;
+--blur: blur(40px) saturate(180%);
+--transition: all 0.45s cubic-bezier(0.28,0.11,0.32,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+background: var(--bg);
+color: var(--text);
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+
+.bg-canvas {
+position: fixed; inset:0; z-index:0; pointer-events:none;
+background:
+radial-gradient(ellipse 80% 60% at 10% 0%, rgba(41,151,255,0.12) 0%, transparent 60%),
+radial-gradient(ellipse 60% 50% at 90% 10%, rgba(191,90,242,0.10) 0%, transparent 55%),
+radial-gradient(ellipse 50% 40% at 50% 100%, rgba(48,209,88,0.06) 0%, transparent 55%),
+#0c0c10;
+}
+.noise-overlay {
+position: fixed; inset:0; z-index:1; pointer-events:none; opacity:0.025;
+background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+background-size: 128px 128px;
+}
+
+.toast {
+position: fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px);
+z-index:9999; padding:12px 28px;
+background: rgba(28,28,36,0.92);
+backdrop-filter: blur(40px) saturate(200%);
+-webkit-backdrop-filter: blur(40px) saturate(200%);
+border: 1px solid rgba(255,255,255,0.12);
+border-radius: var(--radius-pill);
+font-size:.85rem; font-weight:500; color:var(--text);
+white-space:nowrap; pointer-events:none;
+opacity:0; transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+nav {
+position: fixed; top:20px; left:50%; transform:translateX(-50%);
+width:calc(100% - 40px); max-width:1200px;
+z-index:1000;
+background: rgba(14,14,20,0.75);
+backdrop-filter: blur(48px) saturate(180%);
+-webkit-backdrop-filter: blur(48px) saturate(180%);
+border: 1px solid var(--glass-border);
+border-radius: var(--radius-pill);
+padding:10px 20px 10px 28px;
+display:flex; align-items:center; justify-content:space-between;
+transition: var(--transition);
+box-shadow: 0 8px 48px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.logo {
+font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem;
+letter-spacing:.04em;
+background: linear-gradient(135deg, #fff 30%, var(--blue));
+-webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+text-decoration:none; color:var(--text-2); font-weight:500; font-size:.875rem;
+transition:.2s; letter-spacing:.01em;
+}
+.nav-links a:hover { color:var(--text); }
+.nav-right { display:flex; align-items:center; gap:10px; }
+
+.nav-icon-btn {
+width:38px; height:38px; border-radius:50%;
+background:var(--surface); border:1px solid var(--glass-border);
+display:flex; align-items:center; justify-content:center;
+cursor:pointer; transition:var(--transition); color:var(--text-2);
+}
+.nav-icon-btn:hover { background:var(--surface-hover); color:var(--text); border-color:var(--glass-border-strong); }
+
+.cart-btn {
+display:flex; align-items:center; gap:8px;
+background: rgba(41,151,255,0.15);
+border: 1px solid rgba(41,151,255,0.30);
+border-radius:var(--radius-pill); padding:8px 18px;
+color:var(--blue); font-weight:600; font-size:.85rem; cursor:pointer;
+transition:var(--transition); backdrop-filter:blur(20px);
+}
+.cart-btn:hover { background:rgba(41,151,255,0.25); border-color:rgba(41,151,255,0.55); transform:scale(1.02); }
+.cart-count {
+background:var(--blue); color:#fff; font-size:.7rem; font-weight:700;
+width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.cart-count.bump { transform:scale(1.5); }
+
+.hero {
+min-height:100vh; display:flex; flex-direction:column;
+align-items:center; justify-content:center; text-align:center;
+padding:160px 24px 80px; position:relative; z-index:2;
+}
+.hero-eyebrow {
+display:inline-flex; align-items:center; gap:8px;
+background:rgba(41,151,255,0.1); border:1px solid rgba(41,151,255,0.22);
+border-radius:var(--radius-pill); padding:6px 18px 6px 10px;
+font-size:.72rem; font-weight:600; color:var(--blue);
+letter-spacing:.08em; text-transform:uppercase; margin-bottom:32px;
+}
+.hero-eyebrow-dot {
+width:6px; height:6px; border-radius:50%; background:var(--blue);
+animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+0%,100%{opacity:1;transform:scale(1);}
+50%{opacity:.5;transform:scale(0.7);}
+}
+.hero h1 {
+font-family:'Outfit',sans-serif;
+font-size:clamp(3.2rem,9vw,6.5rem);
+font-weight:800; letter-spacing:-.04em; line-height:1.0;
+margin-bottom:28px;
+}
+.hero-line2 {
+background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 55%, #ff6b6b 100%);
+-webkit-background-clip:text; -webkit-text-fill-color:transparent;
+background-size:200%; animation:shimmer 4s ease infinite;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+.hero-sub {
+color:var(--text-2); max-width:520px; margin:0 auto 48px;
+font-size:1.05rem; line-height:1.65; font-weight:400;
+}
+.hero-ctas { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+.btn-ios-primary {
+background: linear-gradient(135deg, var(--blue) 0%, #007AFF 100%);
+border:none; border-radius:var(--radius-pill); padding:14px 36px;
+color:#fff; font-weight:600; font-size:.95rem; cursor:pointer;
+transition:var(--transition); font-family:inherit;
+box-shadow:0 8px 32px rgba(41,151,255,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.btn-ios-primary:hover { transform:translateY(-2px) scale(1.02); box-shadow:0 16px 48px rgba(41,151,255,0.50); }
+.btn-ios-primary:active { transform:scale(0.97); }
+
+.btn-ios-ghost {
+background:var(--surface); border:1px solid var(--glass-border-strong);
+backdrop-filter:blur(20px); border-radius:var(--radius-pill); padding:14px 36px;
+color:var(--text); font-weight:500; font-size:.95rem; cursor:pointer;
+transition:var(--transition); font-family:inherit;
+box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.btn-ios-ghost:hover { background:var(--surface-hover); border-color:rgba(255,255,255,0.25); transform:translateY(-2px); }
+
+.stats-row {
+display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+max-width:900px; margin:0 auto 100px; padding:0 24px;
+position:relative; z-index:2;
+}
+.stat-pill {
+display:flex; flex-direction:column; align-items:center;
+background:rgba(255,255,255,0.045);
+backdrop-filter:blur(40px) saturate(180%);
+-webkit-backdrop-filter:blur(40px) saturate(180%);
+border:1px solid var(--glass-border-strong);
+border-radius:var(--radius-xl); padding:24px 36px;
+min-width:160px; transition:var(--transition);
+box-shadow: 0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.stat-pill:hover { transform:translateY(-6px) scale(1.02); border-color:rgba(41,151,255,0.35); }
+.stat-num {
+font-family:'Outfit',sans-serif; font-size:2.4rem; font-weight:800;
+letter-spacing:-.03em; color:var(--blue);
+background:linear-gradient(135deg,var(--blue),var(--purple));
+-webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.stat-lbl { font-size:.8rem; color:var(--text-3); margin-top:6px; font-weight:500; }
+
+.section { max-width:1200px; margin:0 auto; padding:80px 24px; position:relative; z-index:2; }
+.section-header { margin-bottom:52px; }
+.section-tag {
+font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+color:var(--blue); display:block; margin-bottom:12px;
+}
+.section-title {
+font-family:'Outfit',sans-serif; font-size:clamp(1.9rem,4vw,2.8rem);
+font-weight:700; letter-spacing:-.03em;
+}
+
+.categories-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.cat-card {
+position:relative; border-radius:var(--radius-xl); overflow:hidden;
+cursor:pointer; transition:var(--transition);
+aspect-ratio:3/4;
+box-shadow:0 8px 40px rgba(0,0,0,0.4);
+}
+.cat-card:hover { transform:translateY(-10px) scale(1.01); }
+.cat-card:hover .cat-img { transform:scale(1.08); }
+.cat-img {
+width:100%; height:100%; object-fit:cover;
+transition: transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+display:block;
+}
+.cat-overlay {
+position:absolute; inset:0;
+background:linear-gradient(to top, rgba(8,8,14,0.88) 0%, rgba(8,8,14,0.1) 55%, transparent 100%);
+}
+.cat-glass-chip {
+position:absolute; bottom:20px; left:16px; right:16px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(24px) saturate(180%);
+-webkit-backdrop-filter:blur(24px) saturate(180%);
+border:1px solid rgba(255,255,255,0.14);
+border-radius:18px; padding:14px 18px;
+box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
+}
+.cat-name { font-weight:700; font-size:1rem; margin-bottom:3px; }
+.cat-count { font-size:.72rem; color:var(--text-2); }
+
+.products-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.prod-card {
+border-radius:var(--radius-xl); overflow:hidden; cursor:pointer;
+transition:var(--transition);
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(30px) saturate(150%);
+-webkit-backdrop-filter:blur(30px) saturate(150%);
+border:1px solid var(--glass-border);
+box-shadow:0 4px 32px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.prod-card:hover { transform:translateY(-8px); border-color:rgba(41,151,255,0.28); box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(41,151,255,0.15); }
+.prod-img-wrap { position:relative; overflow:hidden; }
+.prod-img {
+width:100%; aspect-ratio:3/4; object-fit:cover; display:block;
+transition:transform 0.65s cubic-bezier(0.25,0.1,0.25,1);
+}
+.prod-card:hover .prod-img { transform:scale(1.06); }
+
+.badge {
+position:absolute; top:12px; left:12px;
+backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+border-radius:var(--radius-pill); padding:4px 12px;
+font-size:.63rem; font-weight:700; letter-spacing:.06em;
+}
+.badge-new { background:rgba(41,151,255,0.85); border:1px solid rgba(41,151,255,0.6); color:#fff; }
+.badge-sale { background:rgba(255,69,58,0.85); border:1px solid rgba(255,69,58,0.6); color:#fff; }
+.badge-best { background:rgba(255,214,10,0.9); border:1px solid rgba(255,214,10,0.6); color:#1a1a00; }
+.badge-prestige { background:rgba(191,90,242,0.85); border:1px solid rgba(191,90,242,0.6); color:#fff; }
+
+.prod-quick-add {
+position:absolute; bottom:12px; right:12px;
+width:40px; height:40px; border-radius:50%;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.2);
+display:flex; align-items:center; justify-content:center;
+opacity:0; transform:scale(0.7) translateY(8px);
+transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+cursor:pointer; color:#fff;
+}
+.prod-card:hover .prod-quick-add { opacity:1; transform:scale(1) translateY(0); }
+.prod-quick-add:hover { background:var(--blue) !important; border-color:var(--blue) !important; }
+
+.prod-info { padding:16px 18px 18px; }
+.prod-brand { font-size:.63rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); margin-bottom:5px; }
+.prod-name { font-weight:600; font-size:.9rem; margin-bottom:10px; line-height:1.3; }
+.prod-footer { display:flex; align-items:center; justify-content:space-between; }
+.prod-price { font-family:'Outfit',sans-serif; font-weight:700; font-size:1.05rem; }
+.prod-price-old { font-size:.78rem; color:var(--text-3); text-decoration:line-through; margin-left:6px; font-weight:400; }
+
+.add-to-cart-btn {
+display:inline-flex; align-items:center; gap:6px;
+background:rgba(41,151,255,0.14); border:1px solid rgba(41,151,255,0.28);
+border-radius:var(--radius-pill); padding:7px 16px;
+color:var(--blue); font-size:.78rem; font-weight:600;
+cursor:pointer; transition:var(--transition); font-family:inherit;
+white-space:nowrap;
+}
+.add-to-cart-btn:hover { background:var(--blue); color:#fff; border-color:var(--blue); transform:scale(1.04); }
+.add-to-cart-btn:active { transform:scale(0.95); }
+.add-to-cart-btn svg { flex-shrink:0; }
+
+.features-wrap {
+background:rgba(255,255,255,0.035);
+backdrop-filter:blur(48px) saturate(180%);
+-webkit-backdrop-filter:blur(48px) saturate(180%);
+border:1px solid var(--glass-border-strong);
+border-radius:var(--radius-2xl); padding:52px 48px;
+display:grid; grid-template-columns:repeat(4,1fr); gap:32px;
+box-shadow:0 8px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.feat-item { text-align:center; }
+.feat-icon {
+width:56px; height:56px; margin:0 auto 18px; border-radius:16px;
+background:rgba(41,151,255,0.12); border:1px solid rgba(41,151,255,0.20);
+display:flex; align-items:center; justify-content:center;
+color:var(--blue);
+}
+.feat-title { font-weight:700; font-size:.95rem; margin-bottom:6px; }
+.feat-desc { font-size:.78rem; color:var(--text-2); line-height:1.5; }
+
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.testi-card {
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(32px) saturate(160%);
+-webkit-backdrop-filter:blur(32px) saturate(160%);
+border:1px solid var(--glass-border);
+border-radius:var(--radius-xl); padding:30px;
+transition:var(--transition);
+box-shadow:0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.testi-card:hover { border-color:rgba(41,151,255,0.25); transform:translateY(-4px); }
+.testi-stars { color:var(--gold); letter-spacing:3px; font-size:.8rem; margin-bottom:18px; }
+.testi-text { color:var(--text-2); line-height:1.7; font-style:italic; margin-bottom:22px; font-size:.9rem; }
+.testi-author { display:flex; align-items:center; gap:12px; }
+.testi-av {
+width:42px; height:42px; border-radius:50%;
+background:linear-gradient(135deg,var(--blue),var(--purple));
+display:flex; align-items:center; justify-content:center;
+font-weight:700; font-size:.9rem; flex-shrink:0;
+}
+.testi-name { font-weight:600; font-size:.88rem; }
+.testi-role { font-size:.68rem; color:var(--text-3); margin-top:2px; }
+
+/* ── CONTACT WHATSAPP ───────────────────── */
+.newsletter-wrap {
+background:linear-gradient(135deg, rgba(41,151,255,0.07) 0%, rgba(191,90,242,0.05) 100%);
+backdrop-filter:blur(40px) saturate(180%);
+-webkit-backdrop-filter:blur(40px) saturate(180%);
+border:1px solid var(--glass-border-strong);
+border-radius:var(--radius-2xl); padding:72px 48px; text-align:center;
+box-shadow:0 8px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+position:relative; overflow:hidden;
+}
+.newsletter-wrap::before {
+content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+width:300px; height:300px; border-radius:50%;
+background:radial-gradient(circle, rgba(41,151,255,0.10), transparent 70%);
+pointer-events:none;
+}
+.newsletter-title { font-family:'Outfit',sans-serif; font-size:clamp(1.8rem,4vw,2.4rem); font-weight:700; margin-bottom:12px; letter-spacing:-.02em; }
+.newsletter-sub { color:var(--text-2); max-width:480px; margin:0 auto 36px; font-size:.95rem; }
+.contact-form { display:flex; flex-direction:column; gap:14px; max-width:500px; margin:0 auto; position:relative; }
+.newsletter-input {
+width:100%;
+background:rgba(255,255,255,0.06); border:1px solid var(--glass-border-strong);
+border-radius:22px; padding:13px 22px;
+color:var(--text); font-size:.9rem; font-family:inherit; outline:none;
+transition:var(--transition);
+}
+textarea.newsletter-input { min-height:120px; resize:vertical; }
+.newsletter-input:focus { border-color:rgba(41,151,255,0.55); background:rgba(255,255,255,0.09); }
+.newsletter-input::placeholder { color:var(--text-3); }
+.wa-btn {
+display:inline-flex; align-items:center; justify-content:center; gap:10px;
+background:linear-gradient(135deg,#25D366,#128C7E);
+border:none; border-radius:var(--radius-pill); padding:14px 30px;
+color:#fff; font-weight:600; font-size:.95rem; cursor:pointer;
+font-family:inherit; transition:var(--transition);
+box-shadow:0 6px 24px rgba(37,211,102,0.35);
+}
+.wa-btn:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(37,211,102,0.50); }
+
+footer {
+max-width:1200px; margin:0 auto; padding:72px 24px 40px;
+border-top:1px solid var(--glass-border); position:relative; z-index:2;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+.footer-logo { font-family:'Outfit',sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:14px; background:linear-gradient(135deg,#fff,var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.footer-desc { color:var(--text-2); font-size:.82rem; line-height:1.65; max-width:240px; }
+.footer-col h4 { font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--text-3); margin-bottom:18px; }
+.footer-col ul { list-style:none; }
+.footer-col li { margin-bottom:10px; }
+.footer-col a { color:var(--text-3); text-decoration:none; font-size:.83rem; transition:.2s; }
+.footer-col a:hover { color:var(--text); }
+.footer-bottom { text-align:center; padding-top:28px; border-top:1px solid var(--glass-border); color:var(--text-3); font-size:.73rem; }
+
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s cubic-bezier(0.2,0.9,0.4,1), transform 0.7s cubic-bezier(0.2,0.9,0.4,1); }
+.reveal.in { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay:.1s; }
+.reveal-delay-2 { transition-delay:.2s; }
+.reveal-delay-3 { transition-delay:.3s; }
+
+@media(max-width:1024px){
+.categories-grid,.products-grid,.features-wrap,.testi-grid { grid-template-columns:repeat(2,1fr); }
+.footer-grid { grid-template-columns:1fr 1fr; }
+.nav-links { display:none; }
+}
+@media(max-width:640px){
+.categories-grid,.products-grid,.testi-grid { grid-template-columns:1fr; }
+.features-wrap { grid-template-columns:1fr 1fr; gap:24px; padding:36px 24px; }
+.hero-ctas { flex-direction:column; align-items:center; }
+.newsletter-wrap { padding:48px 24px; }
+.section { padding:60px 20px; }
+.stats-row { flex-direction:column; align-items:center; }
+}
 </style>
 </head>
 <body>
-<div class="hearts" id="hearts" aria-hidden="true"></div>
-<div class="app" id="app"></div>
+
+<div class="bg-canvas"></div>
+<div class="noise-overlay"></div>
+<div id="toast" class="toast"></div>
+
+<nav>
+  <div class="logo">U VIBS</div>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Produits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon-btn" id="searchBtn" aria-label="Rechercher">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="cart-btn" id="cartBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    Nouvelle Collection Printemps-Été 2026
+  </div>
+  <h1>Habille ton<br><span class="hero-line2">ambition.</span></h1>
+  <p class="hero-sub">Des tenues professionnelles d'exception. Élégance architecturale, confort absolu, caractère affirmé. Pour les acteurs qui façonnent demain.</p>
+  <div class="hero-ctas">
+    <button class="btn-ios-primary" id="discoverBtn">Découvrir la collection</button>
+    <button class="btn-ios-ghost" id="lookbookBtn">Nous contacter</button>
+  </div>
+</section>
+
+<div class="stats-row reveal">
+  <div class="stat-pill reveal reveal-delay-1"><div class="stat-num">12k+</div><div class="stat-lbl">Clients satisfaits</div></div>
+  <div class="stat-pill reveal reveal-delay-2"><div class="stat-num">340</div><div class="stat-lbl">Pièces exclusives</div></div>
+  <div class="stat-pill reveal reveal-delay-3"><div class="stat-num">98%</div><div class="stat-lbl">Avis positifs</div></div>
+  <div class="stat-pill reveal reveal-delay-1"><div class="stat-num">72h</div><div class="stat-lbl">Livraison premium</div></div>
+</div>
+
+<div class="section" id="categories">
+  <div class="section-header reveal">
+    <span class="section-tag">Univers</span>
+    <h2 class="section-title">Explorez nos catégories</h2>
+  </div>
+  <div class="categories-grid reveal">
+    <div class="cat-card" onclick="showToast('Explorer Costumes & Tailleurs')">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&h=800&fit=crop" alt="Costumes & Tailleurs">
+      <div class="cat-overlay"></div>
+      <div class="cat-glass-chip"><div class="cat-name">Costumes & Tailleurs</div><div class="cat-count">142 articles</div></div>
+    </div>
+    <div class="cat-card" onclick="showToast('Explorer Chemises Premium')">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&h=800&fit=crop" alt="Chemises Premium">
+      <div class="cat-overlay"></div>
+      <div class="cat-glass-chip"><div class="cat-name">Chemises Premium</div><div class="cat-count">78 articles</div></div>
+    </div>
+    <div class="cat-card" onclick="showToast('Explorer Pantalons Ajustés')">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&h=800&fit=crop" alt="Pantalons Ajustés">
+      <div class="cat-overlay"></div>
+      <div class="cat-glass-chip"><div class="cat-name">Pantalons Ajustés</div><div class="cat-count">65 articles</div></div>
+    </div>
+    <div class="cat-card" onclick="showToast('Explorer Vestes & Blazers')">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=800&fit=crop" alt="Vestes & Blazers">
+      <div class="cat-overlay"></div>
+      <div class="cat-glass-chip"><div class="cat-name">Vestes & Blazers</div><div class="cat-count">55 articles</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="products">
+  <div class="section-header reveal">
+    <span class="section-tag">Sélection</span>
+    <h2 class="section-title">Pièces phares</h2>
+  </div>
+  <div class="products-grid reveal">
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop" alt="Blazer Architect Slim">
+        <span class="badge badge-new">NOUVEAU</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Blazer Architect Slim')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Atelier</div>
+        <div class="prod-name">Blazer Architect Slim</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">189 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Blazer Architect Slim')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&h=800&fit=crop" alt="Chemise Oxford Prestige">
+        <span class="badge badge-best">BESTSELLER</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Chemise Oxford Prestige')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Essentials</div>
+        <div class="prod-name">Chemise Oxford Prestige</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">95 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Chemise Oxford Prestige')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=800&fit=crop" alt="Tailleur Élysée">
+        <span class="badge badge-sale">-30%</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Tailleur Élysée')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Femme</div>
+        <div class="prod-name">Tailleur Élysée</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">210 €</span><span class="prod-price-old">299 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Tailleur Élysée')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600&h=800&fit=crop" alt="Derby Leather Pro">
+        <span class="badge badge-prestige">ÉDITION</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Derby Leather Pro')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Cuir</div>
+        <div class="prod-name">Derby Leather Pro</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">235 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Derby Leather Pro')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&h=800&fit=crop" alt="Cravate Soie Milano">
+        <span class="badge badge-new">LIMITÉE</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Cravate Soie Milano')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Accessoires</div>
+        <div class="prod-name">Cravate Soie Milano</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">68 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Cravate Soie Milano')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=600&h=800&fit=crop" alt="Sac Business Cuir">
+        <span class="badge badge-sale">-20%</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Sac Business Cuir')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Maroquinerie</div>
+        <div class="prod-name">Sac Business Cuir</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">179 €</span><span class="prod-price-old">224 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Sac Business Cuir')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&h=800&fit=crop" alt="Gilet Mérinos Edition">
+        <span class="badge badge-new">NOUVEAU</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Gilet Mérinos Edition')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Studio</div>
+        <div class="prod-name">Gilet Mérinos Edition</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">148 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Gilet Mérinos Edition')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <img class="prod-img" src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600&h=800&fit=crop" alt="Montre Chronographe">
+        <span class="badge badge-prestige">PRESTIGE</span>
+        <button class="prod-quick-add" onclick="addToCart(event,'Montre Chronographe')" aria-label="Ajouter au panier">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">U VIBS Horlogerie</div>
+        <div class="prod-name">Montre Chronographe</div>
+        <div class="prod-footer">
+          <div><span class="prod-price">420 €</span></div>
+          <button class="add-to-cart-btn" onclick="addToCart(event,'Montre Chronographe')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Ajouter
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <div class="features-wrap reveal">
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="feat-title">Livraison Express</div>
+      <div class="feat-desc">Offerte dès 150€ d'achat en France</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 9 11 20 4 13"/></svg>
+      </div>
+      <div class="feat-title">Retours Gratuits</div>
+      <div class="feat-desc">30 jours satisfait ou remboursé</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M12 13v8"/><path d="M9 18h6"/></svg>
+      </div>
+      <div class="feat-title">Qualité Atelier</div>
+      <div class="feat-desc">Confection française certifiée</div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.92 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="feat-title">Service Concierge</div>
+      <div class="feat-desc">Conseils personnalisés 7j/7</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header reveal" style="text-align:center;">
+    <span class="section-tag" style="display:inline-block;">Témoignages</span>
+    <h2 class="section-title">Ce qu'ils en pensent</h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"La qualité est exceptionnelle. Mon blazer Architect a transformé mes rendez-vous professionnels. La coupe est parfaite, le tissu magnifique."</p>
+      <div class="testi-author">
+        <div class="testi-av">AM</div>
+        <div><div class="testi-name">Antoine Moreau</div><div class="testi-role">Directeur Commercial</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Le tailleur Élysée est une merveille. Élégant, confortable, je reçois des compliments à chaque réunion. U VIBS est devenu ma référence."</p>
+      <div class="testi-author">
+        <div class="testi-av">SL</div>
+        <div><div class="testi-name">Sophie Laurent</div><div class="testi-role">Avocate Associée</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Service client irréprochable et des pièces qui durent dans le temps. Les matières sont nobles, les finitions impeccables. Je recommande."</p>
+      <div class="testi-author">
+        <div class="testi-av">KB</div>
+        <div><div class="testi-name">Karim Benali</div><div class="testi-role">Consultant Senior</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT WHATSAPP ── -->
+<div class="section" id="contact">
+  <div class="newsletter-wrap reveal">
+    <span class="section-tag" style="display:inline-block;margin-bottom:16px;">Contact</span>
+    <h2 class="newsletter-title">Écrivez-nous sur WhatsApp</h2>
+    <p class="newsletter-sub">Une question, une commande, un conseil ? Remplissez le formulaire : votre message s'ouvrira directement dans WhatsApp.</p>
+    <form class="contact-form" id="waForm" novalidate>
+      <input type="text" id="waName" class="newsletter-input" placeholder="Votre nom" required>
+      <input type="tel" id="waPhone" class="newsletter-input" placeholder="Votre téléphone (facultatif)">
+      <textarea id="waMsg" class="newsletter-input" placeholder="Votre message" required></textarea>
+      <button type="submit" class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.100 3.200 5.100 4.500.7.3 1.300.5 1.700.6.7.2 1.400.2 1.900.1.600-.1 1.700-.7 2-1.400.2-.7.2-1.300.2-1.400-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200z"/></svg>
+        Envoyer sur WhatsApp
+      </button>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">U VIBS</div>
+      <p class="footer-desc">Vêtements professionnels pour les ambitions d'aujourd'hui. Conçus pour durer, pensés pour impressionner.</p>
+    </div>
+    <div class="footer-col"><h4>Collections</h4><ul><li><a href="#categories">Catégories</a></li><li><a href="#products">Pièces phares</a></li></ul></div>
+    <div class="footer-col"><h4>Service client</h4><ul><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>La marque</h4><ul><li><a href="#">Notre histoire</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 U VIBS — Tous droits réservés. Design et savoir-faire français.</div>
+</footer>
+
 <script>
-/* s : 1 = sur Jean-Eudes (répond Radi) · 2 = sur Radi (répond Jean-Eudes) · 0 = sur votre discussion
-   a : bonne réponse · d : mauvaises réponses · f : phrase pour les questions « vraie / fausse » (◻ = valeur) */
-const OLD=[
-// ---- Sur Radi (répond Jean-Eudes) ----
-{s:2,q:"Quelle est la date d’anniversaire de {2} ?",a:"18 avril",d:["16 avril","19 avril","18 mai","28 avril","18 mars"],f:"◻ : c’est la date d’anniversaire de {2}."},
-{s:2,q:"Quel est le signe astrologique de {2} ?",a:"Bélier",d:["Taureau","Poissons","Gémeaux","Verseau"],f:"◻ est le signe astrologique de {2}."},
-{s:2,q:"Quelle est la couleur préférée de {2} ?",a:"Le rouge",d:["Le bordeaux","Le rose","L’orange","Le corail","Le grenat"],f:"◻ est la couleur préférée de {2}."},
-{s:2,q:"Quel est le fruit préféré de {2} ?",a:"La pomme",d:["La poire","La pêche","La cerise","La prune"],f:"◻ est le fruit préféré de {2}."},
-{s:2,q:"Quels fruits {2} n’aime pas du tout ?",a:"L’orange, l’ananas et la noix de coco",d:["L’orange, la mandarine et la noix de coco","Le citron, l’ananas et la noix de coco","L’orange, le pamplemousse et la banane","Le pamplemousse, l’ananas et la noix de cajou"]},
-{s:2,q:"Quel parfum {2} a-t-elle cité comme son préféré ?",a:"Bozzi orange",d:["Bozzi vanille","Bozzi rose","Bozzi musc","Bozzi menthe"]},
-{s:2,q:"Quelle est la grande passion de {2} ?",a:"La lecture",d:["L’écriture","La poésie","Le théâtre","La peinture"]},
-{s:2,q:"Environ combien de livres {2} disait-elle avoir déjà lus au début de votre discussion ?",a:"233",d:["223","232","243","333","323"]},
-{s:2,q:"Quelle est la seule série que {2} a regardée jusqu’au bout ?",a:"The Vampire Diaries",d:["The Originals","Twilight (la série)","Teen Wolf","Buffy contre les vampires","Legacies"]},
-{s:2,q:"Quel type de programme télé {2} aime-t-elle regarder ?",a:"Les documentaires",d:["Les reportages people","Les journaux télévisés","Les émissions culturelles","Les magazines de société"]},
-{s:2,q:"Quel manga {2} a-t-elle commencé à regarder ?",a:"One Piece",d:["Naruto","Bleach","Fairy Tail","Black Clover","Fullmetal Alchemist"]},
-{s:2,q:"Lequel de ces rappeurs {2} a-t-elle cité parmi ceux qu’elle aime ?",a:"Damso",d:["Booba","Gims","Orelsan","Kalash","Jul"]},
-{s:2,q:"Quel style de musique {2} n’a PAS cité dans « j’écoute de tout » ?",a:"Le jazz",d:["Le rap","Le zouk","Le traditionnel"]},
-{s:2,q:"Quelle fleur {2} aime-t-elle beaucoup pour son parfum ?",a:"Le mimosa",d:["Le jasmin","Le lilas","La lavande","Le frangipanier"]},
-{s:2,q:"Quel pays fait rêver {2} comme destination de voyage ?",a:"L’Égypte",d:["Le Maroc","La Tunisie","La Jordanie","L’Éthiopie","La Turquie"]},
-{s:2,q:"Quel est le rêve « de niche » de {2} ?",a:"Avoir une montagne de livres rien que pour elle",d:["Avoir une bibliothèque géante rien que pour elle","Avoir une librairie à son nom","Passer une année entière à lire sans interruption","Avoir une maison remplie de livres anciens"]},
-{s:2,q:"Quel métier {2} vise-t-elle après l’université ?",a:"Professeure d’histoire-géographie",d:["Professeure de français","Professeure de philosophie","Inspectrice de l’éducation","Journaliste"]},
-{s:2,q:"Quelles matières {2} a-t-elle beaucoup révisées fin octobre ?",a:"Histoire et géographie",d:["Histoire et philosophie","Géographie et économie","Histoire et français","Géographie et SVT"]},
-{s:2,q:"Comment {2} se situe-t-elle avec les animaux ?",a:"Elle aime les chats, mais pas trop les chiens",d:["Elle aime les chiens, mais pas trop les chats","Elle aime les chats, mais pas du tout les poules","Elle aime les chiens et les chats, mais pas les singes","Elle n’aime que les oiseaux"]},
-{s:2,q:"Quel animal fait peur à {2}, même si elle a fini par porter un python à Ouidah ?",a:"Les serpents",d:["Les lézards","Les caméléons","Les crocodiles","Les scorpions"]},
-{s:2,q:"Est-ce que {2} sait faire des gâteaux ?",a:"Non, mais elle voudrait apprendre avec des chefs sur YouTube",d:["Non, mais elle voudrait apprendre avec sa maman","Non, mais elle voudrait suivre une formation en pâtisserie","Oui, mais seulement des gâteaux simples","Un peu, mais elle préfère la cuisine salée"]},
-{s:2,q:"À quelle heure {2} se couche-t-elle plutôt ?",a:"Vers 22 h – 22 h 30",d:["Vers 21 h","Vers 23 h 30","Vers minuit","Vers 22 h 45 – 23 h"]},
-{s:2,q:"Quelle marque de téléphone utilise {2} ?",a:"Samsung",d:["Tecno","Infinix","Xiaomi / Redmi","Oppo","Itel"],f:"◻ est la marque de téléphone de {2}."},
-{s:2,q:"Quelle marque est le PC de {2} ?",a:"HP",d:["Dell","Lenovo","Acer","Asus","Toshiba"],f:"◻ est la marque du PC de {2}."},
-{s:2,q:"Quel réseau mobile utilise {2} ?",a:"MTN",d:["Moov","Celtiis","Glo","Orange"],f:"◻ est le réseau mobile de {2}."},
-{s:2,q:"Combien de stickers {2} a-t-elle environ dans sa collection ?",a:"170",d:["150","160","180","107","270"],f:"◻ : c’est environ le nombre de stickers de {2}."},
-{s:2,q:"Lequel de ces plats {2} a-t-elle cité parmi ses préférés ?",a:"L’igname pilée",d:["L’igname frite","La pâte de maïs rouge","L’akassa","Le riz au gras","Le gari"]},
-{s:2,q:"Côté papa, {2} est quelle position dans la fratrie ?",a:"Deuxième",d:["Première","Troisième","Quatrième","Avant-dernière"]},
-{s:2,q:"Qui a parlé du manga « Les Carnets de l’apothicaire » à {2} ?",a:"Son petit frère",d:["Son grand frère","Sa petite sœur","Un cousin","Une camarade de classe"]},
-{s:2,q:"Quels logiciels {2} a-t-elle appris pendant sa formation ?",a:"Premiere Pro et Photoshop",d:["Premiere Pro et Illustrator","After Effects et Photoshop","Premiere Pro et Canva","Photoshop et Lightroom"]},
-{s:2,q:"Dans quelle école {2} étudie-t-elle ?",a:"L’ENS",d:["L’ENSET","L’ENI","L’ENA","L’UNSTIM"]},
-{s:2,q:"Quelle note faut-il avoir dans l’école de {2} pour valider ?",a:"12",d:["10","11","13","14"],f:"◻ : c’est la note qu’il faut pour valider dans l’école de {2}."},
-{s:2,q:"Dans quel hôtel chic {2} a-t-elle passé un bon moment en famille récemment ?",a:"Sofitel",d:["Novotel","Radisson","Golden Tulip","Marina Hôtel","Azalaï"]},
-{s:2,q:"Quel livre sur une grande figure historique {2} lisait-elle mi-décembre ?",a:"Celui sur Nelson Mandela",d:["Celui sur Kwame Nkrumah","Celui sur Patrice Lumumba","Celui sur Thomas Sankara","Celui sur Martin Luther King"]},
-{s:2,q:"Quelle est la plus grande peur de {2} ?",a:"Perdre ses parents et ne pas réussir dans la vie",d:["Perdre ses parents et tomber malade","Décevoir ses parents et rester seule","Ne pas trouver d’emploi et manquer d’argent","Perdre ses proches et être oubliée"]},
-// ---- Sur Jean-Eudes (répond Radi) ----
-{s:1,q:"Quelle est la date d’anniversaire de {1} ?",a:"19 août",d:["18 août","20 août","19 juillet","29 août","19 septembre"],f:"◻ : c’est la date d’anniversaire de {1}."},
-{s:1,q:"Quelle est la couleur préférée de {1} ?",a:"Le bleu",d:["Le bleu marine","Le turquoise","Le violet","Le vert","Le noir"],f:"◻ est la couleur préférée de {1}."},
-{s:1,q:"Quel est le fruit préféré de {1} ?",a:"La banane",d:["La mangue","La papaye","L’ananas","La goyave"],f:"◻ est le fruit préféré de {1}."},
-{s:1,q:"Quel fruit {1} n’arrive pas à manger cru ?",a:"La tomate",d:["Le concombre","L’avocat","La papaye","L’aubergine"]},
-{s:1,q:"Quel est le plat préféré de {1} ?",a:"L’atassi",d:["Le riz au gras","Le wassa-wassa","Le riz blanc sauce tomate","Le yassa"],f:"◻ est le plat préféré de {1}."},
-{s:1,q:"Quel parfum {1} a-t-il cité ?",a:"Axe",d:["Rexona","Nivea Men","Old Spice","Hugo Boss"],f:"◻ est le parfum que {1} a cité."},
-{s:1,q:"Quelles études fait {1} ?",a:"Licence professionnelle en génie civil (3e année)",d:["Licence professionnelle en génie électrique (3e année)","Licence professionnelle en génie civil (2e année)","Licence professionnelle en architecture (3e année)","Licence professionnelle en bâtiment (3e année)"]},
-{s:1,q:"Combien de temps {1} met-il à pied de chez lui à son université ?",a:"5 minutes",d:["3 minutes","7 minutes","10 minutes","15 minutes"],f:"◻ : c’est le trajet à pied de {1} jusqu’à son université."},
-{s:1,q:"D’où est originaire la famille de {1} ?",a:"Abomey-Calavi",d:["Allada","Ouidah","Sèmè-Kpodji","Abomey"],f:"◻ est la ville d’origine de la famille de {1}."},
-{s:1,q:"Dans quelle ville {1} a-t-il grandi ?",a:"Porto-Novo",d:["Sèmè-Podji","Adjarra","Cotonou","Calavi"],f:"◻ est la ville où {1} a grandi."},
-{s:1,q:"Pourquoi y a-t-il « Dossou » dans le nom de {1} ?",a:"Parce qu’il vient après des jumeaux",d:["Parce qu’il est né juste avant des jumeaux","Parce qu’il est lui-même un jumeau","Parce qu’il est le dernier de la famille","Parce qu’il est le premier fils de la famille"]},
-{s:1,q:"Comment les amis de {1} l’appellent-ils ?",a:"Eudes",d:["Eude","Jean-Eu","Jeannot","Dossou"]},
-{s:1,q:"Quel est le rêve de {1} ?",a:"Réaliser un film où il joue dans une famille d’agents secrets",d:["Réaliser un film où il joue un agent secret solitaire","Réaliser un film d’action avec sa famille","Réaliser une série sur une famille d’espions","Jouer dans un film de super-héros"]},
-{s:1,q:"Combien de chats y a-t-il chez {1}, dont il ne s’approche jamais ?",a:"Deux",d:["Un","Trois","Quatre"],f:"◻ : c’est le nombre de chats chez {1}."},
-{s:1,q:"Qu’est-ce qui a poursuivi {1} quand il était enfant ?",a:"Un chien",d:["Une chèvre","Un mouton","Un coq","Une vache"]},
-{s:1,q:"Quel instrument fait partie des rêves d’enfance de {1} ?",a:"La guitare",d:["La basse","Le ukulélé","Le piano","Le violon"],f:"◻ est l’instrument dont {1} rêvait enfant."},
-{s:1,q:"À quel jeu {1} a-t-il proposé à {2} de jouer en ligne ?",a:"Les échecs",d:["Les dames","Le jeu de go","Le backgammon","Le Scrabble"]},
-{s:1,q:"Quel est, selon {1}, l’un de ses défauts ?",a:"Il s’attache trop vite à ses proches",d:["Il s’attache trop vite aux gens qu’il vient de rencontrer","Il fait trop confiance à ses proches","Il donne trop de lui-même à ses amis","Il s’inquiète trop pour ses proches"]},
-{s:1,q:"Quand {1} dort-il vraiment bien ?",a:"Quand il est à la maison",d:["Quand il est chez un ami","Quand il est à la bibliothèque","Quand il est chez sa grand-mère","Quand il n’a pas de cours le lendemain"]},
-{s:1,q:"Combien de matières par semestre {1} a-t-il environ ?",a:"16",d:["12","14","18","20"],f:"◻ : c’est le nombre de matières de {1} par semestre."},
-{s:1,q:"Quelle IA {1} a-t-il dit utiliser pour aller plus vite ?",a:"Claude",d:["ChatGPT","Gemini","DeepSeek","Copilot"],f:"◻ est l’IA que {1} a dit utiliser pour aller plus vite."},
-{s:1,q:"Que veut faire {1} après sa licence ?",a:"Postuler dans des universités à l’étranger",d:["Postuler dans des écoles d’ingénieurs au Bénin","Chercher un emploi dans une entreprise de BTP","Créer immédiatement sa propre entreprise","Faire un master au Bénin uniquement"]},
-{s:1,q:"Qu’a fait {1} avec des amis sans jamais aller en studio ?",a:"Écrire des chansons",d:["Composer des beats","Écrire des poèmes","Enregistrer des freestyles","Écrire des scénarios"]},
-{s:1,q:"Quel livre de développement personnel {1} a-t-il lu ?",a:"Père riche, père pauvre",d:["Père riche, père pauvre, le retour","Les 7 habitudes de ceux qui réalisent tout ce qu’ils entreprennent","L’Homme le plus riche de Babylone","Réfléchissez et devenez riche"]},
-{s:1,q:"Que fait souvent {1} le soir sur son ordinateur ?",a:"Il code",d:["Il dessine des plans","Il monte des vidéos","Il modélise en 3D","Il fait des maquettes"]},
-{s:1,q:"Combien {1} dit-il qu’est réellement la bourse de licence ?",a:"445 000 F",d:["415 000 F","425 000 F","455 000 F","545 000 F"],f:"◻ : c’est le montant réel de la bourse de licence selon {1}."},
-{s:1,q:"Que dit {1} de sa fatigue en journée ?",a:"Il reste hyperactif, il n’est presque jamais fatigué",d:["Il est fatigué seulement le matin","Il est hyperactif la nuit et épuisé le jour","Il est fatigué dès qu’il travaille trop","Il tombe de sommeil après le repas"]},
-// ---- Sur votre discussion (les deux) ----
-{s:0,q:"Quel livre {1} a-t-il envoyé en premier à {2} pour qu’elle en fasse le résumé ?",a:"Orgueil et Préjugés (Jane Austen)",d:["Raison et Sentiments (Jane Austen)","Les Hauts de Hurlevent (Emily Brontë)","Jane Eyre (Charlotte Brontë)","Emma (Jane Austen)"]},
-{s:0,q:"Combien de pages fait ce livre envoyé par {1} ?",a:"672",d:["627","662","682","772"]},
-{s:0,q:"Quel jeu avez-vous joué ensemble début décembre ?",a:"Action ou vérité",d:["Vrai ou faux","Je n’ai jamais","Questions-réponses","Devine qui je suis"]},
-{s:0,q:"Quel est le premier message de {2} dans votre discussion ?",a:"« Cc c’est Radiath »",d:["« Cc c’est Radi »","« Coucou c’est Radiath »","« Bonsoir c’est Radiath »","« Cc c’est moi Radiath »"]},
-{s:0,q:"Qu’est-ce que {2} venait d’obtenir quand vous avez commencé à discuter ?",a:"Une bourse",d:["Une inscription","Un logement","Une place à l’université","Un emploi"]},
-{s:0,q:"En quel mois avez-vous commencé à discuter ?",a:"Octobre",d:["Septembre","Novembre","Août"]},
-{s:0,q:"Quel texte de présentation {1} a-t-il écrit en commençant : « Mes amis m’appellent Eudes » ?",a:"Il est étudiant en 3e année de génie civil",d:["Il est étudiant en 3e année d’architecture","Il est étudiant en 2e année de génie civil","Il est étudiant en master de génie civil","Il est ingénieur en génie civil"]}
-];
-const NEW=[
-// ===== NOUVELLES QUESTIONS (sur Radi, répond Jean-Eudes) =====
-{s:2,q:"Quel âge a {2} ?",a:"18 ans",d:["17 ans","19 ans","20 ans","21 ans"],f:"◻ : c’est l’âge de {2}."},
-{s:2,q:"Quel âge a la petite sœur de {2} ?",a:"13 ans",d:["11 ans","12 ans","14 ans","15 ans"],f:"◻ : c’est l’âge de la petite sœur de {2}."},
-{s:2,q:"Quel âge a le petit frère de {2} ?",a:"3 ans",d:["2 ans","4 ans","5 ans","6 ans"],f:"◻ : c’est l’âge du petit frère de {2}."},
-{s:2,q:"Quel âge a le demi-frère aîné de {2} (côté papa) ?",a:"22 ans",d:["19 ans","20 ans","21 ans","24 ans"],f:"◻ : c’est l’âge du demi-frère aîné de {2}."},
-{s:2,q:"Que fait {2} quand elle s’ennuie à la maison ?",a:"Elle écrit son livre",d:["Elle écrit un journal intime","Elle écrit des poèmes","Elle écrit des chansons","Elle écrit des nouvelles"]},
-{s:2,q:"Quel jeu {2} a-t-elle appris avec son papa pendant les vacances ?",a:"Le Ludo",d:["Les dames","L’awalé","Le Scrabble","Le Monopoly"],f:"◻ est le jeu que {2} a appris avec son papa pendant les vacances."},
-{s:2,q:"Pourquoi les amis de {2} la traitent-ils parfois d’égoïste ?",a:"Parce qu’elle aime travailler seule",d:["Parce qu’elle ne prête jamais ses cahiers","Parce qu’elle répond tard aux messages","Parce qu’elle choisit toujours le restaurant","Parce qu’elle rentre toujours la première"]},
-{s:2,q:"Qu’est-ce que {2} n’aime pas du tout ?",a:"Écouter sa propre voix en audio",d:["Chanter à tue-tête","Le bruit des orages","Les longs trajets en moto","Les réunions de famille"]},
-{s:2,q:"Comment {2} décrit-elle son enfance ?",a:"D’une timidité morbide",d:["Très bavarde","Chef de bande","Très turbulente","Très capricieuse"]},
-{s:2,q:"Avec quoi {2} trouve-t-elle que son prénom ressemble ?",a:"Le radis",d:["Une radio","Un radar","Un radiateur","Une radiographie"]},
-{s:2,q:"Quels sont les horaires des cours de tronc commun de {2} ?",a:"De 8 h à 13 h",d:["De 7 h à 12 h","De 9 h à 14 h","De 8 h à 12 h","De 7 h à 13 h"],f:"◻ : ce sont les horaires des cours de tronc commun de {2}."},
-{s:2,q:"À quelle heure {2} aime-t-elle parfois se lever pour réviser ?",a:"2 h ou 3 h du matin",d:["Minuit","1 h du matin","4 h ou 5 h du matin","5 h ou 6 h du matin"]},
-{s:2,q:"Qui a forcé {2} à aller à la salle de sport (avec des courbatures le lendemain) ?",a:"Une de ses cousines",d:["Une amie de classe","Sa petite sœur","Son oncle","Sa voisine"]},
-{s:2,q:"Quel village fascine {2} au point de vouloir le visiter un jour ?",a:"Ganvié",d:["Ouidah","Grand-Popo","Possotomé","Abomey"]},
-{s:2,q:"Avec qui {2} est-elle allée au restaurant les trois fois dont elle se souvient ?",a:"Avec sa famille",d:["Avec ses amies","Avec ses cousines","Toute seule","Avec ses camarades de classe"]},
-{s:2,q:"Quel autre métier {2} a-t-elle déjà voulu faire ?",a:"Journaliste",d:["Avocate","Animatrice radio","Diplomate","Présentatrice télé"]},
-{s:2,q:"Qu’est-ce que {2} dit ne pas supporter chez les gens ?",a:"La trahison",d:["Le mensonge","L’hypocrisie","L’arrogance","L’indifférence"],f:"◻ : c’est ce que {2} supporte le moins chez les gens."},
-{s:2,q:"Que sa maman a-t-elle offert à {2} pour son anniversaire ?",a:"Une jolie chaîne",d:["Une bague","Une montre","Un bracelet","Un parfum"],f:"◻ : c’est le cadeau d’anniversaire que sa maman a offert à {2}."},
-{s:2,q:"Qui a offert le gâteau d’anniversaire de {2} ?",a:"Son papa",d:["Sa maman","Son grand frère","Sa grand-mère","Son oncle"]},
-// ===== NOUVELLES QUESTIONS (sur Jean-Eudes, répond Radi) =====
-{s:1,q:"Quel âge a {1} ?",a:"20 ans",d:["19 ans","21 ans","22 ans","18 ans"],f:"◻ : c’est l’âge de {1}."},
-{s:1,q:"Quel niveau d’anglais {1} dit-il avoir ?",a:"B1 (intermédiaire)",d:["A2 (élémentaire)","B2 (avancé)","C1 (autonome)","A1 (débutant)"],f:"◻ est le niveau d’anglais que {1} dit avoir."},
-{s:1,q:"Quel test d’anglais {1} doit-il passer ?",a:"Le TOEIC",d:["Le TOEFL","L’IELTS","Le Cambridge","Le DELF"],f:"◻ est le test d’anglais que {1} doit passer."},
-{s:1,q:"Quelle université {1} visait-il, mais où il n’a été classé qu’à titre payant ?",a:"L’IMSP",d:["L’EPAC","La FAST","L’ENSTP","L’INE"]},
-{s:1,q:"Comment s’appelle le concours où {1} était nominé et éligible à un trophée ?",a:"University Awards",d:["Youth Connekt","Digital Africa Awards","Student Excellence Prize","Jeunes Talents d’Afrique"]},
-{s:1,q:"Quelle promesse {1} s’est-il toujours faite ?",a:"Ne jamais être un frein au bonheur de ses proches",d:["Ne jamais abandonner ses études","Ne jamais décevoir son père","Ne jamais mentir à ceux qu’il aime","Ne jamais dépendre de personne"]},
-{s:1,q:"Quel aliment {1} évite-t-il sous toutes ses formes ?",a:"L’oignon",d:["L’ail","Le poireau","Le piment","Le gingembre"]},
-{s:1,q:"Quel aliment a donné une phobie à {1} quand il était petit ?",a:"Le haricot blanc",d:["Le haricot rouge","Le pois chiche","Le niébé","Le soja"],f:"◻ est l’aliment dont {1} avait la phobie, petit."},
-{s:1,q:"Combien de petites sœurs {1} a-t-il ?",a:"Deux",d:["Une","Trois","Quatre","Aucune"],f:"◻ : c’est le nombre de petites sœurs de {1}."},
-{s:1,q:"Quelle passion avait le grand frère de {1} qui fait médecine ?",a:"L’astronomie",d:["La botanique","La géologie","La chimie","La photographie"]},
-{s:1,q:"Quel métier {1} rêvait-il d’exercer quand il était en première ?",a:"Musicien",d:["Acteur","Footballeur","Chanteur","Architecte"],f:"◻ est le métier dont {1} rêvait en classe de première."},
-{s:1,q:"Quelle période de l’histoire {1} adore-t-il particulièrement ?",a:"L’Égypte antique",d:["La Rome antique","L’empire du Mali","La Grèce antique","L’empire du Dahomey"]},
-{s:1,q:"Dans dix ans, {1} aimerait que le Bénin soit parmi les premiers pays en quoi ?",a:"Taux de PIB, grâce à la culture et au tourisme",d:["Taux de PIB, grâce à l’agriculture et à l’industrie","Taux d’alphabétisation, grâce à l’éducation","Taux de croissance, grâce aux mines","Taux d’emploi, grâce au numérique"]},
-{s:1,q:"Quel conseil son père lui a-t-il toujours donné ?",a:"Ne jamais se comparer aux autres",d:["Ne jamais abandonner","Toujours dire la vérité","Toujours finir ce qu’on commence","Ne jamais dépendre de personne"]},
-{s:1,q:"Dans quel domaine sportif {1} était-il premier depuis tout jeune ?",a:"La course de vitesse",d:["Le saut en longueur","La course de fond","Le lancer de poids","Le saut en hauteur"],f:"◻ est le sport où {1} était premier depuis tout jeune."},
-{s:1,q:"Quelle place {1} a-t-il occupée au classement après sa chute de moyenne à cause de Facebook ?",a:"5e",d:["3e","4e","6e","7e"],f:"◻ : c’est le rang de {1} après sa chute à cause de Facebook."},
-{s:1,q:"Quelle moyenne a obtenue le cousin qui avait dépassé {1} ?",a:"17,83",d:["17,38","16,83","18,33","17,53"]},
-{s:1,q:"Quelle moyenne avait son frère (aujourd’hui en médecine) à son époque ?",a:"16,50",d:["16,05","15,50","17,50","16,15"]},
-{s:1,q:"Qu’a fait {1} devant un PDG pendant son stage ?",a:"Il a ri à un moment très sérieux",d:["Il s’est endormi en réunion","Il a renversé son café","Il a oublié son nom","Il s’est trompé de salle"]},
-{s:1,q:"Qui {1} a-t-il accusé d’avoir cassé le cadre photo de sa grand-mère ?",a:"Les chats",d:["Son petit frère","Sa petite sœur","Le vent","Le voisin"]},
-{s:1,q:"À qui {1} a-t-il fait croire qu’il était un robot ?",a:"À ses frères",d:["À ses sœurs","À ses cousins","À ses camarades","À ses parents"]},
-{s:1,q:"Devant environ combien de personnes {1} a-t-il fait sa présentation début décembre ?",a:"Une centaine",d:["Une cinquantaine","Deux cents","Cinq cents","Une trentaine"],f:"◻ : c’est le public de la présentation de {1} début décembre."},
-{s:1,q:"Combien d’étudiants y avait-il en première année dans la filière de {1} quand il y était ?",a:"100 (deux groupes de 50)",d:["50 (un seul groupe)","150 (trois groupes de 50)","200 (quatre groupes de 50)","500 (dix groupes de 50)"]},
-{s:1,q:"Quel style vestimentaire {1} n’aime-t-il pas trop ?",a:"Les habillements extravagants",d:["Les tenues trop classiques","Les costumes cravate","Les couleurs sombres","Les tenues de sport"]},
-{s:1,q:"Pourquoi {1} est-il retourné dans la voiture une heure après le début d’un spectacle ?",a:"Trop de bruit et trop de monde",d:["Il avait trop chaud","Il avait faim","Il n’aimait pas l’artiste","Il y avait trop de moustiques"]},
-{s:1,q:"Combien de temps dure la playlist de {1} ?",a:"7 heures",d:["3 heures","5 heures","9 heures","12 heures"],f:"◻ : c’est la durée de la playlist de {1}."},
-{s:1,q:"Combien de temps le rire de {1} peut-il durer ?",a:"5 minutes",d:["2 minutes","3 minutes","10 minutes","15 minutes"],f:"◻ : c’est la durée maximale du rire de {1}."},
-{s:1,q:"Quel téléphone {1} a-t-il recommandé comme son coup de cœur ?",a:"Le Samsung S24",d:["Le Samsung S23","Le Google Pixel 8","L’iPhone 15","Le Samsung A54"],f:"◻ est le téléphone coup de cœur de {1}."},
-{s:1,q:"À quel rythme {1} appelle-t-il son père ?",a:"Tous les soirs",d:["Tous les matins","Tous les dimanches","Une fois par semaine","Tous les midis"]},
-{s:1,q:"Quel jeu d’enfance {1} a-t-il hâte de rejouer, parce que « le 6 est sorti » ?",a:"GTA",d:["FIFA","Need for Speed","Call of Duty","Assassin’s Creed"]},
-{s:1,q:"À quoi ressemblait le gâteau des 20 ans de {1} ?",a:"À un gâteau de mariage",d:["À une maison","À un ballon de foot","À un livre","À une voiture"]},
-// ===== NOUVELLES QUESTIONS (votre discussion) =====
-{s:0,q:"Environ combien de messages {1} a-t-il envoyés depuis le début de votre discussion ?",a:"Environ 8 300",d:["Environ 6 900","Environ 7 500","Environ 9 500","Environ 10 800"]},
-{s:0,q:"Quel emoji {2} utilise-t-elle le plus ?",a:"☺️",d:["🥰","😂","🥹","🤭"]},
-{s:0,q:"Quel emoji {1} utilise-t-il le plus ?",a:"🥹",d:["😂","😌","😹","🤧"]},
-{s:0,q:"Quel jour avez-vous échangé le plus de messages ?",a:"8 décembre",d:["6 décembre","7 décembre","28 novembre","30 novembre"]},
-{s:0,q:"Quel jour votre discussion a-t-elle commencé ?",a:"1er octobre",d:["30 septembre","2 octobre","3 octobre","5 octobre"]},
-{s:0,q:"Quelle réponse courte {1} envoie-t-il le plus souvent à lui seul ?",a:"« D’accord »",d:["« Oui »","« Je vois »","« Ah d’accord »","« Okay »"]},
-{s:0,q:"Quelle réponse courte {2} envoie-t-elle le plus souvent ?",a:"« Okay ☺️ »",d:["« Ah je vois »","« D’accord »","« Oui »","« Cool »"]},
-{s:0,q:"Quel nom {1} a-t-il dit préférer pour appeler {2} fin novembre ?",a:"Radia",d:["Radiya","Radou","Radiath","Radi-chérie"]},
-{s:0,q:"Combien de stickers {1} a-t-il envoyés environ ?",a:"Environ 650",d:["Environ 450","Environ 550","Environ 750","Environ 900"]},
-// ===== MANCHE 3 : nouvelles questions sur Radi =====
-{s:2,q:"Quel est le nom complet de {2}, tel qu’elle l’a écrit ?",a:"NOUHOUM Radiath Touré",d:["TOURÉ Radiath Nouhoum","NOUHOUM Radiath Fatoumata","NOUROU Radiath Touré","NOUHOUM Radia Touré"]},
-{s:2,q:"Combien {2} a-t-elle finalement payé son téléphone après négociation ?",a:"100 000 F",d:["90 000 F","95 000 F","110 000 F","120 000 F"],f:"◻ : c’est le prix final du téléphone de {2} après négociation."},
-{s:2,q:"Quelle mission {2} a-t-elle reçue pour la venue des Canadiens à son université ?",a:"Faire la présentation",d:["Les accueillir à l’entrée","Traduire en anglais","Leur servir de guide","Prononcer le discours de bienvenue"]},
-{s:2,q:"Quel diplôme {2} vise-t-elle en faisant directement les 5 ans si l’étranger ne marche pas ?",a:"Le CAPES",d:["Le BAPES","L’agrégation","Le CAP","Le DEA"],f:"◻ est le diplôme que {2} vise si l’étranger ne marche pas."},
-{s:2,q:"Quel type de livre {2} lisait début décembre (page 225) ?",a:"Des contes d’Afrique, surtout peuls",d:["Des contes d’Afrique, surtout yoruba","Un roman policier","Un recueil de poèmes","Un manuel d’histoire"]},
-{s:2,q:"Comment {2} juge-t-elle son niveau en cuisine ?",a:"Pas une cordon bleu, mais elle sait cuisiner",d:["Une vraie cheffe","Elle ne sait rien faire","Elle ne fait que des desserts","Elle n’aime que la cuisine étrangère"]},
-{s:2,q:"Comment {2} surnomme-t-elle Ganvié ?",a:"La Venise d’Afrique",d:["La Venise du Bénin","L’Amsterdam d’Afrique","Le Bruges africain","La Venise du golfe de Guinée"],f:"◻ : c’est le surnom que {2} donne à Ganvié."},
-{s:2,q:"Quel auteur béninois {2} dit-elle apprécier pour ses thèmes et sa manière d’écrire ?",a:"Daté Atavito Barnabé",d:["Florent Couao-Zotti","Olympe Bhêly-Quénum","Félix Couchoro","Paulin Hountondji"]},
-{s:2,q:"Que signifie « Radia » selon {2} ?",a:"Celle qui est satisfaite, celle qui plaît",d:["Celle qui est généreuse, celle qui protège","Celle qui est sage, celle qui guide","Celle qui est lumineuse, celle qui rayonne","Celle qui est douce, celle qui apaise"]},
-{s:2,q:"Quels mots {2} a-t-elle choisis pour décrire ce que vous avez en commun ?",a:"Ambitieux, audacieux, vif d’esprit",d:["Ambitieux, courageux, vif d’esprit","Ambitieux, audacieux, rêveur","Travailleurs, audacieux, vifs d’esprit","Ambitieux, curieux, passionnés"]},
-{s:2,q:"Quel âge dit-on souvent que {2} paraît avoir ?",a:"16 ans",d:["14 ans","15 ans","17 ans","13 ans"],f:"◻ : c’est l’âge que l’on dit souvent que {2} paraît avoir."},
-// ===== MANCHE 3 : nouvelles questions sur Jean-Eudes =====
-{s:1,q:"Quel pourcentage des 60 crédits faut-il valider pour garder sa bourse, selon {1} ?",a:"85 %",d:["75 %","80 %","90 %","100 %"],f:"◻ : c’est la part des 60 crédits à valider pour garder sa bourse, selon {1}."},
-{s:1,q:"Selon {1}, quel est le rythme des cours dans sa filière ?",a:"Du lundi au samedi, de 7 h à 21 h",d:["Du lundi au vendredi, de 7 h à 19 h","Du lundi au samedi, de 8 h à 18 h","Du mardi au samedi, de 7 h à 21 h","Tous les jours, de 6 h à 20 h"]},
-{s:1,q:"Quel cours {1} avait-il de 14 h à 18 h 30, après le TOEIC du matin ?",a:"Législation et gestion des entreprises",d:["Économie et gestion financière","Droit du travail","Management de projet","Comptabilité générale"]},
-{s:1,q:"À quelle heure a lieu le cours de TOEIC de {1} ?",a:"De 8 h à 12 h",d:["De 7 h à 11 h","De 9 h à 13 h","De 8 h à 11 h","De 10 h à 14 h"]},
-{s:1,q:"En quoi consistait l’épreuve du concours liée aux réseaux sociaux ?",a:"Obtenir 150 likes sur une publication de la page",d:["Obtenir 100 likes sur une publication de la page","Obtenir 250 likes sur une vidéo","Obtenir 200 partages sur une publication","Gagner 150 abonnés sur la page"]},
-{s:1,q:"Quelle note {1} et son groupe ont-ils obtenue à leur présentation « chaude » ?",a:"16",d:["14","15","17","18"],f:"◻ : c’est la note de la présentation de groupe de {1}."},
-{s:1,q:"Quels outils {1} s’est-il fait former à maîtriser ?",a:"Word, Excel et PowerPoint",d:["Word, Excel et Access","Excel, PowerPoint et Publisher","Word, PowerPoint et OneNote","Word, Excel et Teams"]},
-{s:1,q:"Comment appelait-on la classe des cinq premiers de chaque salle, en 4e ?",a:"La salle des élites (4e C1)",d:["La salle des génies (4e A1)","La classe des champions (4e B1)","La salle d’excellence (4e C2)","La classe des majors (4e A2)"]},
-{s:1,q:"Quelle pièce {1} regrette-t-il de ne plus pouvoir utiliser pour payer plusieurs petites choses ?",a:"La pièce de 25 F",d:["La pièce de 5 F","La pièce de 10 F","La pièce de 50 F","La pièce de 100 F"],f:"◻ est la pièce dont {1} regrette l’usage."},
-{s:1,q:"Quelle référence animée {1} a-t-il qualifiée de « pépite » ?",a:"Hunter × Hunter",d:["One Piece","Death Note","Naruto","Fullmetal Alchemist"]},
-{s:1,q:"Quel personnage a inspiré le speech viral que {1} voulait refaire ?",a:"Miles Morales (Spider-Man : New Generation)",d:["Peter Parker (Spider-Man : No Way Home)","Peter B. Parker (Spider-Man : New Generation)","Gwen Stacy (Spider-Man : New Generation)","Miles Morales (Spider-Man : Across the Spider-Verse)"]},
-{s:1,q:"Que dit {1} des moustiques de Lokossa ?",a:"On dirait qu’ils font de la muscu",d:["On dirait qu’ils paient un loyer","On dirait qu’ils sont dopés","On dirait qu’ils font un concours","On dirait qu’ils ont une armée"]},
-{s:1,q:"Qui était le professeur de Technique d’expression de {1} en première année ?",a:"Daté Atavito Barnabé",d:["Florent Couao-Zotti","Olympe Bhêly-Quénum","Félix Couchoro","Paulin Hountondji"]},
-{s:1,q:"De quelle classe à quelle classe {1} dit-il avoir toujours été premier ?",a:"De la seconde à la terminale",d:["De la 6e à la 3e","De la 6e à la terminale","De la 4e à la seconde","De la première à la terminale"]},
-{s:1,q:"Quelle idée {1} a-t-il soumise à {2} comme projet ?",a:"Un réseau social 100 % béninois ou africain",d:["Une application de livraison 100 % béninoise","Un moteur de recherche 100 % africain","Une chaîne YouTube 100 % béninoise","Une banque en ligne 100 % africaine"]},
-{s:1,q:"Quelle question {1} a-t-il posée à {2} sur l’avenir du Bénin ?",a:"Ce qu’elle ferait si elle était présidente",d:["Ce qu’elle ferait si elle était ministre de l’éducation","Quelle ville elle choisirait comme capitale","Comment elle financerait les universités","Quel pays elle prendrait en exemple"]},
-{s:0,q:"Avec quel roi une IA codée par un aîné permettait-elle de converser ?",a:"Béhanzin",d:["Glèlè","Guézo","Agoli-Agbo","Tégbessou"]}
-];
-const Q=[...OLD.map(x=>({...x,old:1})),...NEW].map((x,id)=>({...x,id}));
+// ── CONFIG WHATSAPP ────────────────────────────────────────────────
+// Format international sans "+" : indicatif 229 (Bénin) + numéro
+const WA_NUMBER = '2290163361321';
 
-const $=id=>document.getElementById(id), app=$("app");
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.4 2 4.5 5.6 4.5c2.1 0 3.6 1.1 4.4 2.6.8-1.5 2.3-2.6 4.4-2.6 3.6 0 5.3 3.9 3.6 7.3C19.5 16.4 12 21 12 21z"/></svg>';
-const KEY="quiz_vus_v4_", BEST="quiz_best_v4_";
-const lire=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
-const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-
-let me,N1="Jean-Eudes",N2="Radi",jeu,i,ok,streak,bestStreak,tot,rates,tm,t0;
-const fill=t=>t.replaceAll("{1}",N1).replaceAll("{2}",N2);
-const mon=()=>me===1?N1:N2, autre=()=>me===1?N2:N1;
-const phrase=(x,v)=>fill(x.f.replace("◻",v));
-
-const CIT=[
-{w:"R",d:"10/10",t:"Bizarrement moi j’aime travailler solo hein"},
-{w:"E",d:"23/10",t:"Les seuls moments que j’aime c’est après les examens"},
-{w:"R",d:"23/10",t:"Je déteste vraiment ça, rester là sans rien faire ça me gonfle"},
-{w:"R",d:"25/11",t:"Mon rêve niche, c’est d’avoir une montagne de livres rien que pour moi"},
-{w:"E",d:"06/11",t:"Dans 10 ans j’aimerais que le Bénin soit parmi les premiers pays à fort taux de PIB"},
-{w:"E",d:"20/10",t:"C’est 16 matières par semestre normalement"},
-{w:"E",d:"02/10",t:"J’ai connu des gens qui ont perdu leur bourse juste parce qu’ils n’ont pas pu valider les 85 % des 60 crédits"},
-{w:"E",d:"22/11",t:"Je préfère t’appeler Radia maintenant, ça a un sens et ça te correspond parfaitement"},
-{w:"E",d:"23/11",t:"Les moustiques de Lokossa, on dirait qu’ils font la muscu"},
-{w:"E",d:"25/11",t:"Ça me manque, le fait de payer plusieurs choses avec une pièce de 25"},
-{w:"R",d:"04/12",t:"J’aimerais vraiment partir visiter Ganvié un jour, ce village me fascine"},
-{w:"R",d:"03/12",t:"On me dit souvent que j’ai l’air de quelqu’un qui en a 16"},
-{w:"R",d:"06/12",t:"On l’appelle la Venise d’Afrique, parce qu’en Italie il y a une ville construite sur l’eau"},
-{w:"R",d:"29/11",t:"J’apprécie vraiment Daté, surtout les thèmes qu’il développe dans ses œuvres"},
-{w:"E",d:"05/12",t:"Je vais utiliser Claude pour aller plus vite"},
-{w:"E",d:"28/11",t:"J’étais premier en course de vitesse depuis mon tout jeune âge"},
-{w:"E",d:"14/11",t:"Je m’attache trop vite à mes proches et parfois c’est agaçant pour eux"},
-{w:"R",d:"21/10",t:"Je ne suis pas trop fan des photos"},
-{w:"E",d:"11/10",t:"Great! It’s been a long time since we last spoke English together."},
-{w:"E",d:"17/11",t:"J’adore surtout regarder des orchestres jouer, c’est trop beau"},
-{w:"R",d:"07/11",t:"Je suis l’aînée de maman, mais côté papa je suis en deuxième position"},
-{w:"R",d:"08/12",t:"J’aime réviser à partir de 2 h ou 3 h"},
-{w:"E",d:"15/12",t:"Je vais créer en 5 minutes avec l’IA une application où, en fonction de notre discussion, il y aura des questions"},
-{w:"R",d:"12/12",t:"Je suis allée taper mon nom sur Google"},
-{w:"E",d:"26/11",t:"J’adore regarder le ciel, surtout la nuit"},
-{w:"R",d:"28/11",t:"Sur nous deux, on se complète : nous sommes ambitieux, audacieux et vifs d’esprit"},
-].map((x,k)=>({...x,id:"c"+k}));
-const DEB=new Date(2026,9,1),FIN=new Date(2026,11,16);
-function datefr(d,off){const [j,m]=d.split("/").map(Number);let dt=new Date(2026,m-1,j+off);if(dt<DEB||dt>FIN)dt=new Date(2026,m-1,j-off);return dt.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}
-function mkCit(c){
-  const qui=c.w==="E"?N1:N2, autreN=c.w==="E"?N2:N1, A=qui+" · "+datefr(c.d,0);
-  const pool=shuffle([[qui,3],[qui,-4],[qui,8],[autreN,-2],[autreN,5],[autreN,-6]]).map(([n,o])=>n+" · "+datefr(c.d,o));
-  const opts=[A,autreN+" · "+datefr(c.d,0)];
-  for(const p of pool){if(opts.length>=5)break;if(!opts.includes(p))opts.push(p)}
-  return {id:c.id,type:"citation",q:"« "+c.t+" »\nQui a écrit ce message, et quel jour ?",a:A,o:shuffle(opts),sec:22};
+// ── TOAST ──────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, ok = true) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.borderColor = ok ? 'rgba(41,151,255,0.45)' : 'rgba(255,69,58,0.45)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-/* ---- Choix des questions : les jamais-vues d’abord, nouvelles avant anciennes ---- */
-let seen=[];
-const rank=x=>{const p=seen.indexOf(x.id);return p<0?(x.old?-1:-2):p};
-const pick=(pool,n)=>shuffle(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,n);
-
-function construire(){
-  seen=lire(KEY+me)||[];
-  const part=me===1?2:1;
-  const sujet=Q.filter(x=>x.s===part), fpool=sujet.filter(x=>x.f);
-  const cibles=pick(fpool,4);                       // 2 « vraie » + 2 « fausse »
-  const sets=cibles.map((t,k)=>{
-    const vraie=k<2, autres=shuffle(fpool.filter(o=>o.id!==t.id)).slice(0,4);
-    const opts=vraie
-      ? [phrase(t,t.a),...autres.map(o=>phrase(o,shuffle(o.d)[0]))]
-      : [phrase(t,shuffle(t.d)[0]),...autres.map(o=>phrase(o,o.a))];
-    return {id:t.id,type:vraie?"vraie":"fausse",q:`Parmi ces phrases sur ${autre()}, laquelle est ${vraie?"VRAIE":"FAUSSE"} ?`,a:opts[0],o:shuffle(opts),sec:32};
-  });
-  const ids=new Set(cibles.map(c=>c.id));
-  const mk=x=>({id:x.id,type:"qcm",q:fill(x.q),a:fill(x.a),o:shuffle([x.a,...shuffle(x.d).slice(0,4)]).map(fill),sec:20});
-  const directs=pick(sujet.filter(x=>!ids.has(x.id)),10).map(mk);
-  const communs=pick(Q.filter(x=>x.s===0),3).map(mk);
-  const cites=pick(CIT,3).map(mkCit);
-  return shuffle([...sets,...directs,...communs,...cites]);
-}
-function sauver(){
-  const u=jeu.map(x=>x.id);
-  seen=seen.filter(id=>!u.includes(id)).concat(u).slice(-400);
-  ecrire(KEY+me,seen);
+// ── CART ───────────────────────────────────────────────────────────
+let cartN = 0;
+function addToCart(e, name) {
+  e.stopPropagation();
+  cartN++;
+  const el = document.getElementById('cartCount');
+  el.textContent = cartN;
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  setTimeout(() => el.classList.remove('bump'), 400);
+  showToast(`✓ ${name} ajouté au panier`);
 }
 
-/* ---- Écrans ---- */
-function intro(){
-  clearInterval(tm);
-  app.innerHTML=`<div class="logo">${HEART}</div>
-  <h1 class="serif">On se connaît à <em>combien de %</em> ?</h1>
-  <p>20 questions tirées de votre vraie discussion, différentes à chaque partie et vraiment piégeuses : dates, citations et détails que seul quelqu’un d’attentif a retenus. Chacun joue sur son téléphone, puis vous vous envoyez une capture de votre score.</p>
-  <div class="chips"><span class="chip">⏱ 20 s par question</span><span class="chip">5 choix très proches</span><span class="chip">qui a dit ça, et quand ?</span></div>
-  <div class="card" style="margin-top:14px"><b>Qui joue ?</b>
-  <button class="who" id="p1"><i>J</i><div><b>Jean-Eudes</b><span>Questions sur Radi</span></div></button>
-  <button class="who" id="p2"><i>R</i><div><b>Radi</b><span>Questions sur Jean-Eudes</span></div></button></div>`;
-  $("p1").onclick=()=>{me=1;demarrer()};
-  $("p2").onclick=()=>{me=2;demarrer()};
-}
-function demarrer(){
-  jeu=construire();sauver();
-  i=0;ok=0;streak=0;bestStreak=0;tot=0;rates=[];
-  poser();
-}
-function poser(){
-  const x=jeu[i];
-  const tag=x.type==="citation"?"Qui a dit ça ?":x.type==="vraie"?"Trouve la phrase vraie":x.type==="fausse"?"Trouve l’intrus : la phrase fausse":"Question "+(i+1);
-  app.innerHTML=`<div class="top"><span>Question <b>${i+1}</b> / ${jeu.length}</span><span>🔥 série <b id="st">${streak}</b> · <b>${ok}</b> ✓</span></div>
-  <div class="seg">${jeu.map((_,k)=>`<i class="${k<i?"done":k===i?"cur":""}"></i>`).join("")}</div>
-  <div class="timer"><i id="tbar"></i></div>
-  <div class="card"><div class="tag">${esc(tag)}</div>
-  <p class="q serif">${esc(x.q).replace(/\n/g,"<br><span style=\"font-size:16px;color:var(--mute)\">")}${x.q.includes("\n")?"</span>":""}</p><div id="opts"></div><p class="fb" id="fb"></p>
-  <button class="btn hidden" id="next">${i===jeu.length-1?"Voir mon score":"Suivant"}</button></div>`;
-  const box=$("opts");
-  x.o.forEach((t,k)=>{
-    const b=document.createElement("button");b.className="opt";
-    b.innerHTML=`<em>${"ABCDE"[k]}</em><span>${esc(t)}</span>`;
-    b.onclick=()=>repondre(b,t);box.appendChild(b);
-  });
-  t0=Date.now();
-  const tbar=$("tbar");
-  tm=setInterval(()=>{
-    const r=1-(Date.now()-t0)/(x.sec*1000);
-    tbar.style.transform=`scaleX(${Math.max(r,0)})`;
-    if(r<=0)repondre(null,null);
-  },80);
-}
-function repondre(btn,t){
-  clearInterval(tm);
-  const x=jeu[i], box=$("opts");
-  const bon=t!==null&&t===x.a;
-  tot+=Math.min((Date.now()-t0)/1000,x.sec);
-  [...box.children].forEach(c=>{c.disabled=true;if(c.querySelector("span").textContent===x.a)c.classList.add("ok")});
-  if(bon){ok++;streak++;bestStreak=Math.max(bestStreak,streak)}
-  else{streak=0;rates.push({q:x.q,a:x.a});if(btn)btn.classList.add("ko")}
-  $("st").textContent=streak;
-  $("fb").textContent=t===null?"⏱ Temps écoulé ! Réponse : "+x.a:bon?"Bravo, tu la connais bien 😍":"Raté ! Bonne réponse : "+x.a;
-  $("next").classList.remove("hidden");
-  $("next").onclick=()=>{i++;i<jeu.length?poser():fin()};
-}
-function fin(){
-  const n=jeu.length,p=Math.round(ok/n*100);
-  const niv=p>=95?"Âmes sœurs, imbattable 💞":p>=85?"Connexion exceptionnelle 😍":p>=70?"Tu la connais très bien 🥰":p>=50?"Pas mal, il reste des mystères 😉":p>=30?"Un bon début, continue à discuter 🤭":"Il faut beaucoup plus parler 😂";
-  const best=Math.max(p,(lire(BEST+me)||{p:0}).p);ecrire(BEST+me,{p:best});
-  const date=new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
-  const liste=rates.length?`<div class="card"><b>À retenir</b>`+rates.map(r=>`<div class="miss">${esc(r.q)}<small>${esc(r.a)}</small></div>`).join("")+`</div>`:"";
-  app.innerHTML=`<div class="card" style="text-align:center">
-  <p style="margin:0"><b style="color:var(--ink)">${esc(mon())}</b> connaît ${esc(autre())} à</p>
-  <div class="ringwrap"><svg viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd6a5"/><stop offset="1" stop-color="#ff4d6d"/></linearGradient></defs>
-  <circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
-  <div class="pct">${p}<small>%</small></div></div>
-  <div class="lvl serif">${niv}</div>
-  <div class="stats"><div><b>${ok}/${n}</b><span>bonnes réponses</span></div><div><b>${bestStreak}</b><span>meilleure série</span></div><div><b>${(tot/n).toFixed(1)}s</b><span>par question</span></div></div>
-  <div class="date">${date} · record personnel ${best}%</div></div>
-  <p style="text-align:center">📸 Fais une capture d’écran de ce score et envoie-la à ${esc(autre())}.</p>
-  ${liste}
-  <button class="btn" id="again">Rejouer avec de nouvelles questions</button>
-  <button class="btn ghost" id="who">Changer de joueur</button>`;
-  setTimeout(()=>{$("fg").style.strokeDashoffset=339.3*(1-p/100)},60);
-  $("again").onclick=demarrer;$("who").onclick=intro;
-}
+// ── FORMULAIRE WHATSAPP ────────────────────────────────────────────
+document.getElementById('waForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('waName').value.trim();
+  const phone = document.getElementById('waPhone').value.trim();
+  const msg = document.getElementById('waMsg').value.trim();
 
-/* ---- Cœurs en arrière-plan ---- */
-(function(){const h=$("hearts");
-for(let k=0;k<20;k++){const d=document.createElement("div");d.innerHTML=HEART;const s=d.firstChild;
-const z=14+Math.random()*34;s.style.width=s.style.height=z+"px";s.style.left=Math.random()*100+"%";
-s.style.animationDuration=(10+Math.random()*12)+"s";s.style.animationDelay=(-Math.random()*20)+"s";
-s.style.setProperty("--dx",(Math.random()*120-60)+"px");h.appendChild(s)}})();
-intro();
+  if (!name) { showToast('Entrez votre nom', false); return; }
+  if (!msg) { showToast('Écrivez votre message', false); return; }
+
+  let text = `Bonjour U VIBS,\n\nNom : ${name}\n`;
+  if (phone) text += `Téléphone : ${phone}\n`;
+  text += `\nMessage : ${msg}`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+  showToast('✓ Ouverture de WhatsApp…');
+  e.target.reset();
+});
+
+// ── NAV BUTTONS ────────────────────────────────────────────────────
+document.getElementById('searchBtn').addEventListener('click', () => showToast('Recherche disponible prochainement', false));
+document.getElementById('cartBtn').addEventListener('click', () => showToast(`Panier : ${cartN} article${cartN !== 1 ? 's' : ''}`));
+document.getElementById('discoverBtn').addEventListener('click', () => {
+  document.getElementById('products').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+document.getElementById('lookbookBtn').addEventListener('click', () => {
+  document.getElementById('contact').scrollIntoView({ behavior:'smooth', block:'start' });
+});
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold:0.08, rootMargin:'0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── NAVBAR SCROLL ──────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(8,8,12,0.92)'
+    : 'rgba(14,14,20,0.75)';
+});
+
+// ── PARALLAX ───────────────────────────────────────────────────────
+const canvas = document.querySelector('.bg-canvas');
+document.addEventListener('mousemove', e => {
+  const x = (e.clientX / window.innerWidth - .5) * 30;
+  const y = (e.clientY / window.innerHeight - .5) * 20;
+  canvas.style.transform = `translate(${x * .3}px, ${y * .2}px)`;
+});
 </script>
+
 </body>
 </html>
